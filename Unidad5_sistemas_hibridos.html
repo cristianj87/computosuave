@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómputo Suave | Unidad 5. Sistemas Híbridos</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hero-start: #0f172a;
+      --bg-hero-end: #1e293b;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-primary: #2563eb;
+      --accent-primary-dark: #1d4ed8;
+      --accent-primary-light: #eff6ff;
+      --accent-cyan: #0284c7;
+      --accent-cyan-light: #f0f9ff;
+      --accent-emerald: #059669;
+      --accent-emerald-light: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-light: #fffbeb;
+      --accent-purple: #7c3aed;
+      --accent-purple-light: #f5f3ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --sidebar-width: 290px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+      color: #ffffff;
+      padding: 3.25rem 1.5rem 3rem;
+      border-bottom: 4px solid var(--accent-primary);
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-desc strong {
+      color: #ffffff;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .hero-pill:hover {
+      background: rgba(37, 99, 235, 0.45);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .hero-pill.accent {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    /* Main Layout */
+    .layout-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Interactive Sidebar Menu */
+    .sidebar {
+      position: sticky;
+      top: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      max-height: calc(100vh - 2.5rem);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.25rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .sidebar-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-primary-light);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .reading-progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+      transition: width 0.15s ease-out;
+    }
+
+    .sidebar-search {
+      width: 100%;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.83rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sidebar-search:focus {
+      border-color: var(--accent-primary);
+      background: #ffffff;
+    }
+
+    .sidebar-nav {
+      padding: 0.75rem 0.75rem 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .nav-group {
+      margin-bottom: 0.35rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      color: var(--accent-primary);
+    }
+
+    .nav-link.active {
+      background: var(--accent-primary-light);
+      color: var(--accent-primary-dark);
+      border-left-color: var(--accent-primary);
+    }
+
+    .nav-sublist {
+      list-style: none;
+      margin-left: 0.65rem;
+      padding-left: 0.65rem;
+      border-left: 1px solid var(--border-color);
+      margin-top: 0.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .nav-sublink {
+      display: block;
+      padding: 0.32rem 0.6rem;
+      font-size: 0.81rem;
+      font-weight: 450;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+
+    .nav-sublink:hover {
+      color: var(--accent-primary);
+      background: var(--bg-page);
+    }
+
+    .nav-sublink.active {
+      color: var(--accent-primary-dark);
+      font-weight: 600;
+      background: var(--accent-primary-light);
+    }
+
+    .nav-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.3rem;
+      border-radius: 4px;
+      transition: transform 0.2s;
+    }
+
+    .nav-group.collapsed .nav-sublist {
+      display: none;
+    }
+
+    .nav-group.collapsed .nav-toggle-btn {
+      transform: rotate(-90deg);
+    }
+
+    /* Mobile Sidebar Toggle */
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      background: var(--accent-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+
+    /* Content Area & Cards */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .subsection {
+      margin-top: 1.85rem;
+      padding-top: 1.35rem;
+      border-top: 1px dashed var(--border-color);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .subsection:first-of-type {
+      margin-top: 1rem;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .subsection h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .subsection h4 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--accent-primary-dark);
+      margin: 1.15rem 0 0.45rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+    }
+
+    ul, ol {
+      margin: 0.65rem 0 1.1rem 1.45rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    /* Callouts & Formula Boxes */
+    .callout {
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius-md);
+      margin: 1.15rem 0;
+      border-left: 4px solid var(--accent-primary);
+      background: var(--accent-primary-light);
+    }
+
+    .callout.emerald {
+      border-left-color: var(--accent-emerald);
+      background: var(--accent-emerald-light);
+    }
+
+    .callout.cyan {
+      border-left-color: var(--accent-cyan);
+      background: var(--accent-cyan-light);
+    }
+
+    .callout.amber {
+      border-left-color: var(--accent-amber);
+      background: var(--accent-amber-light);
+    }
+
+    .callout.purple {
+      border-left-color: var(--accent-purple);
+      background: var(--accent-purple-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .formula-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.94rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin: 1rem 0;
+      text-align: center;
+      border: 1px solid #334155;
+      overflow-x: auto;
+    }
+
+    .formula-box span.hl {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* Grids & Mini Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin: 1.1rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.1rem 0;
+    }
+
+    .mini-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .mini-card h4 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .mini-card p {
+      margin-bottom: 0;
+      font-size: 0.92rem;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-emerald { background: #d1fae5; color: #065f46; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 1.2rem 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: var(--bg-subtle);
+      color: #0f172a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* Visual Diagram Containers */
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1.35rem 0;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+      font-style: italic;
+    }
+
+    /* Code Block */
+    .code-container {
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 1.25rem 0;
+      border: 1px solid #334155;
+    }
+
+    .code-header {
+      background: #1e293b;
+      padding: 0.6rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-lang {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .copy-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+    }
+
+    pre {
+      padding: 1.15rem;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Interactive Hybrid Simulator */
+    .simulator-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin: 1.35rem 0;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .sim-control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .sim-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .sim-stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .sim-stage-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+    }
+
+    .sim-stage-card h5 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-primary-dark);
+    }
+
+    /* Interactive Quiz */
+    .quiz-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.91rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-light);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-light);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+      display: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-dark);
+    }
+
+    .quiz-result-banner {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 295px;
+        max-height: 100vh;
+        border-radius: 0;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado Principal -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Cómputo Suave · Material didáctico</div>
+      <h1>Unidad 5. Sistemas Híbridos</h1>
+      <p class="hero-desc">
+        <strong>Sinergia inteligente para problemas complejos.</strong> Comprende cómo se combinan las redes neuronales artificiales, la lógica difusa y los algoritmos genéticos para construir sistemas capaces de aprender, razonar con incertidumbre y auto-optimizar sus parámetros.
+      </p>
+      <div class="hero-pills">
+        <a href="#t51" class="hero-pill">5.1 Integración de técnicas</a>
+        <a href="#t52" class="hero-pill">5.2 Sistemas neuro-difusos</a>
+        <a href="#t53" class="hero-pill">5.3 AG combinados con otras técnicas</a>
+        <a href="#simulador" class="hero-pill accent">Simulador + Python</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Botón y fondo para menú móvil -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de contenidos">
+    ☰ Temario
+  </button>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Contenedor Principal -->
+  <div class="layout-container">
+
+    <!-- Menú Lateral Interactivo -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú de navegación de la unidad">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <h3>Contenido de la unidad</h3>
+          <span class="progress-badge" id="progressText">0%</span>
+        </div>
+        <div class="reading-progress-track">
+          <div class="reading-progress-bar" id="progressBar"></div>
+        </div>
+        <input type="text" class="sidebar-search" id="menuSearch" placeholder="Filtrar tema o concepto..." aria-label="Filtrar temas del menú" />
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group">
+          <a href="#proposito" class="nav-link">Propósito y resultado</a>
+        </div>
+        <div class="nav-group">
+          <a href="#intro" class="nav-link">Introducción: ¿qué son?</a>
+        </div>
+
+        <div class="nav-group">
+          <a href="#t51" class="nav-link">
+            <span>5.1 Integración de técnicas</span>
+            <button type="button" class="nav-toggle-btn" aria-label="Contraer o expandir 5.1">▼</button>
+          </a>
+          <ul class="nav-sublist">
+            <li><a href="#t511" class="nav-sublink">5.1.1 Concepto de integración</a></li>
+            <li><a href="#t512" class="nav-sublink">5.1.2 ¿Por qué integrar técnicas?</a></li>
+            <li><a href="#t513" class="nav-sublink">5.1.3 Formas de integración</a></li>
+            <li><a href="#t514" class="nav-sublink">5.1.4 Ventajas y desafíos</a></li>
+            <li><a href="#ejemplo51" class="nav-sublink">Ejemplo práctico 5.1</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <a href="#t52" class="nav-link">
+            <span>5.2 Sistemas neuro-difusos</span>
+            <button type="button" class="nav-toggle-btn" aria-label="Contraer o expandir 5.2">▼</button>
+          </a>
+          <ul class="nav-sublist">
+            <li><a href="#t521" class="nav-sublink">5.2.1 Fundamentos y sinergia</a></li>
+            <li><a href="#t522" class="nav-sublink">5.2.2 Tipos de sistemas</a></li>
+            <li><a href="#t523" class="nav-sublink">5.2.3 Arquitectura ANFIS</a></li>
+            <li><a href="#t524" class="nav-sublink">5.2.4 Aprendizaje híbrido</a></li>
+            <li><a href="#ejemplo52" class="nav-sublink">Ejemplo práctico 5.2</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <a href="#t53" class="nav-link">
+            <span>5.3 AG combinados</span>
+            <button type="button" class="nav-toggle-btn" aria-label="Contraer o expandir 5.3">▼</button>
+          </a>
+          <ul class="nav-sublist">
+            <li><a href="#t531" class="nav-sublink">5.3.1 AG + Lógica difusa</a></li>
+            <li><a href="#t532" class="nav-sublink">5.3.2 AG + Redes neuronales</a></li>
+            <li><a href="#t533" class="nav-sublink">5.3.3 Sistemas híbridos triples</a></li>
+            <li><a href="#t534" class="nav-sublink">5.3.4 Aplicaciones y Python</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <a href="#simulador" class="nav-link">Simulador híbrido</a>
+        </div>
+        <div class="nav-group">
+          <a href="#resumen" class="nav-link">Resumen</a>
+        </div>
+        <div class="nav-group">
+          <a href="#quiz" class="nav-link">Autoevaluación</a>
+        </div>
+        <div class="nav-group">
+          <a href="#bibliografia" class="nav-link">Bibliografía</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Contenido Académico -->
+    <main class="content-area">
+
+      <!-- Propósito y Resultado de Aprendizaje -->
+      <section id="proposito" class="section-card">
+        <h2>Propósito y resultado de aprendizaje</h2>
+        <p>
+          <strong>Propósito de la unidad:</strong> comprender cómo se pueden combinar diferentes técnicas de cómputo suave para desarrollar sistemas inteligentes capaces de aprender, adaptarse, manejar información imprecisa y resolver problemas complejos.
+        </p>
+        <p>
+          Los sistemas híbridos aprovechan las fortalezas de distintas técnicas, por ejemplo, las redes neuronales artificiales, la lógica difusa y los algoritmos genéticos. En lugar de utilizar una sola técnica para resolver un problema, integran dos o más métodos para obtener resultados más eficientes, precisos o adaptables.
+        </p>
+        <div class="callout emerald">
+          <span class="callout-title">Resultado de aprendizaje</span>
+          El estudiante identificará los principios de integración de técnicas de cómputo suave, explicará el funcionamiento de los sistemas neuro-difusos y analizará la combinación de algoritmos genéticos con otras técnicas, mediante ejemplos de aplicación en problemas reales.
+        </div>
+      </section>
+
+      <!-- Introducción -->
+      <section id="intro" class="section-card">
+        <h2>Introducción: ¿qué son los sistemas híbridos?</h2>
+        <p>
+          Un <strong>sistema híbrido de cómputo suave</strong> es un sistema inteligente que combina dos o más técnicas computacionales para resolver un problema. La integración permite compensar las limitaciones de una técnica mediante las ventajas de otra.
+        </p>
+        <p>Por ejemplo:</p>
+        <ul>
+          <li><strong>Redes neuronales artificiales:</strong> aprenden patrones a partir de datos, pero puede ser difícil interpretar cómo toman sus decisiones (comportamiento de «caja negra»).</li>
+          <li><strong>Lógica difusa:</strong> permite representar conocimiento mediante reglas lingüísticas comprensibles, pero puede requerir que un experto humano defina sus reglas y parámetros.</li>
+          <li><strong>Algoritmos genéticos:</strong> buscan soluciones globales mediante procesos inspirados en la evolución natural, pero pueden necesitar mucho tiempo computacional para converger a una solución adecuada.</li>
+        </ul>
+        <p>
+          Al combinar estas técnicas se pueden construir sistemas que <strong>aprendan de la experiencia, razonen con información imprecisa y optimicen sus propios parámetros</strong> de manera autónoma.
+        </p>
+
+        <div class="callout cyan">
+          <span class="callout-title">Ejemplo general: Sistema de riego inteligente híbrido</span>
+          Un sistema de riego agrícola inteligente utiliza sensores para medir la humedad del suelo y la temperatura ambiente, <strong>lógica difusa</strong> para determinar cuánta agua necesita el cultivo mediante reglas lingüísticas, y una <strong>red neuronal</strong> para aprender de los datos históricos del clima y consumo hídrico. Adicionalmente, un <strong>algoritmo genético</strong> optimiza automáticamente las funciones de pertenencia y los pesos del sistema para minimizar el desperdicio de agua.
+        </div>
+
+        <!-- Diagrama SVG en Español: Tríada del Cómputo Suave -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de sinergia de los sistemas híbridos en cómputo suave">
+            <defs>
+              <linearGradient id="gradCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d4ed8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <!-- Líneas de conexión -->
+            <line x1="380" y1="62" x2="170" y2="235" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4" />
+            <line x1="380" y1="62" x2="590" y2="235" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4" />
+            <line x1="170" y1="235" x2="590" y2="235" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4" />
+
+            <!-- Etiquetas de intersección -->
+            <rect x="165" y="122" width="150" height="34" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+            <text x="240" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Neuro-Difusos (ANFIS)</text>
+
+            <rect x="445" y="122" width="155" height="34" rx="17" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="522" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Neuro-Evolución (AG+RNA)</text>
+
+            <rect x="295" y="252" width="170" height="34" rx="17" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+            <text x="380" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Difusos-Genéticos (GFS)</text>
+
+            <!-- Nodo Superior: Redes Neuronales -->
+            <rect x="255" y="18" width="250" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="380" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">Redes Neuronales (RNA)</text>
+            <text x="380" y="66" text-anchor="middle" font-size="12" fill="#334155">Aprendizaje y reconocimiento de patrones</text>
+
+            <!-- Nodo Inferior Izquierdo: Lógica Difusa -->
+            <rect x="35" y="200" width="250" height="68" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="160" y="227" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e">Lógica Difusa (LD)</text>
+            <text x="160" y="248" text-anchor="middle" font-size="12" fill="#334155">Razonamiento aproximado e incertidumbre</text>
+
+            <!-- Nodo Inferior Derecho: Algoritmos Genéticos -->
+            <rect x="475" y="200" width="250" height="68" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="600" y="227" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">Algoritmos Genéticos (AG)</text>
+            <text x="600" y="248" text-anchor="middle" font-size="12" fill="#334155">Búsqueda global y optimización evolutiva</text>
+
+            <!-- Núcleo Central -->
+            <rect x="295" y="162" width="170" height="54" rx="12" fill="url(#gradCenter)" />
+            <text x="380" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">SISTEMAS HÍBRIDOS</text>
+            <text x="380" y="204" text-anchor="middle" font-size="11" fill="#e0f2fe">Inteligencia Computacional</text>
+          </svg>
+          <p class="diagram-caption">Figura 1. Integración sinérgica de los tres pilares fundamentales del Cómputo Suave propuesta por Lotfi A. Zadeh.</p>
+        </div>
+      </section>
+
+      <!-- 5.1 Integración de técnicas de cómputo suave -->
+      <section id="t51" class="section-card">
+        <h2><span class="section-num">5.1</span> Integración de técnicas de cómputo suave</h2>
+
+        <div id="t511" class="subsection">
+          <h3>5.1.1. Concepto de integración</h3>
+          <p>
+            La <strong>integración de técnicas de cómputo suave</strong> consiste en combinar métodos como redes neuronales artificiales, lógica difusa y algoritmos genéticos para construir un sistema capaz de resolver problemas que presentan incertidumbre, complejidad, no linealidad o información incompleta.
+          </p>
+          <p>Cada técnica cumple una función especializada dentro de la arquitectura global:</p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Técnica</th>
+                  <th>Función principal</th>
+                  <th>Fortaleza clave</th>
+                  <th>Limitación individual que se compensa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Redes neuronales artificiales</strong></td>
+                  <td>Aprender a partir de datos numéricos</td>
+                  <td>Identifican patrones complejos y relaciones no lineales</td>
+                  <td>Baja interpretabilidad (caja negra) y dependencia de grandes volúmenes de datos</td>
+                </tr>
+                <tr>
+                  <td><strong>Lógica difusa</strong></td>
+                  <td>Representar conocimiento impreciso o lingüístico</td>
+                  <td>Trabaja con valores intermedios y reglas <code>SI - ENTONCES</code> explicables</td>
+                  <td>No aprende por sí sola; requiere ajuste manual de reglas y conjuntos por un experto</td>
+                </tr>
+                <tr>
+                  <td><strong>Algoritmos genéticos</strong></td>
+                  <td>Buscar y optimizar soluciones globales</td>
+                  <td>Exploran múltiples alternativas sin requerir derivadas ni gradientes</td>
+                  <td>Alto costo computacional en evaluaciones repetitivas y convergencia lenta en ajuste fino</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="t512" class="subsection">
+          <h3>5.1.2. ¿Por qué integrar diferentes técnicas?</h3>
+          <p>
+            Los problemas del mundo real rara vez son puramente numéricos o puramente simbólicos. Integrar paradigmas ofrece beneficios estructurales que ninguna técnica aislada alcanza:
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <span class="tag-pill tag-blue">Complementariedad</span>
+              <h4>Fusión de conocimiento experto y datos</h4>
+              <p>Permite incorporar el conocimiento previo de especialistas (mediante reglas difusas) y refinarlo automáticamente con datos históricos reales (mediante aprendizaje neuronal o evolutivo).</p>
+            </div>
+            <div class="mini-card">
+              <span class="tag-pill tag-emerald">Tolerancia</span>
+              <h4>Manejo de incertidumbre y ruido</h4>
+              <p>Mientras las redes neuronales filtran el ruido estadístico en las señales de entrada, la lógica difusa gestiona la vaguedad semántica en la toma de decisiones.</p>
+            </div>
+            <div class="mini-card">
+              <span class="tag-pill tag-purple">Adaptabilidad</span>
+              <h4>Auto-ajuste en entornos dinámicos</h4>
+              <p>Cuando cambian las condiciones de operación (por ejemplo, desgaste de maquinaria o cambios climáticos), el componente adaptativo recalibra parámetros sin reprogramación manual.</p>
+            </div>
+            <div class="mini-card">
+              <span class="tag-pill tag-amber">Optimización</span>
+              <h4>Eliminación de diseño por prueba y error</h4>
+              <p>Los algoritmos evolutivos automatizan la selección de arquitecturas, hiperparámetros y bases de reglas que tradicionalmente consumían semanas de ajuste humano.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t513" class="subsection">
+          <h3>5.1.3. Formas y arquitecturas de integración</h3>
+          <p>
+            De acuerdo con la taxonomía clásica de sistemas híbridos inteligentes (Medsker y Takagi), las técnicas pueden acoplarse de cuatro formas principales según su grado de interacción:
+          </p>
+
+          <h4>A. Integración secuencial (en serie o pipeline)</h4>
+          <p>
+            Las técnicas operan una después de la otra en etapas bien definidas: la salida procesada por la primera técnica se convierte en la entrada de la segunda. Por ejemplo, una red neuronal extrae características visuales de una imagen médica y un sistema difuso evalúa el nivel de riesgo clínico.
+          </p>
+
+          <h4>B. Integración cooperativa</h4>
+          <p>
+            Una técnica apoya o prepara a otra antes o durante su funcionamiento, pero ambas conservan su identidad independiente. Un caso típico ocurre cuando un algoritmo genético optimiza offline las funciones de pertenencia de un controlador difuso que después opera en tiempo real.
+          </p>
+
+          <h4>C. Integración jerárquica</h4>
+          <p>
+            Las técnicas se organizan en niveles de decisión distintos. En el nivel superior (estratégico), un algoritmo genético o red neuronal planifica rutas o metas globales; en el nivel inferior (operativo), un controlador difuso ejecuta acciones rápidas de bajo nivel.
+          </p>
+
+          <h4>D. Integración fusionada o embebida (acoplamiento fuerte)</h4>
+          <p>
+            Las técnicas se combinan en una única estructura matemática compartida donde los elementos de un paradigma representan componentes del otro. El ejemplo más representativo son los <strong>sistemas neuro-difusos integrados</strong> (como ANFIS), donde las capas de una red neuronal ejecutan la inferencia difusa.
+          </p>
+
+          <!-- Diagrama SVG en Español: Formas de Integración -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de arquitecturas de integración en sistemas híbridos">
+              <!-- A. Secuencial -->
+              <rect x="15" y="15" width="355" height="110" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="30" y="38" font-size="13" font-weight="800" fill="#1e3a8a">A. Integración Secuencial</text>
+              <rect x="30" y="55" width="90" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+              <text x="75" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Técnica 1</text>
+              <line x1="120" y1="77" x2="148" y2="77" stroke="#2563eb" stroke-width="2" />
+              <polygon points="148,72 158,77 148,82" fill="#2563eb" />
+              <rect x="160" y="55" width="90" height="44" rx="7" fill="#d1fae5" stroke="#059669" />
+              <text x="205" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Técnica 2</text>
+              <line x1="250" y1="77" x2="278" y2="77" stroke="#059669" stroke-width="2" />
+              <polygon points="278,72 288,77 278,82" fill="#059669" />
+              <rect x="290" y="55" width="65" height="44" rx="7" fill="#0f172a" />
+              <text x="322" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Salida</text>
+
+              <!-- B. Cooperativa -->
+              <rect x="390" y="15" width="355" height="110" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="405" y="38" font-size="13" font-weight="800" fill="#065f46">B. Integración Cooperativa</text>
+              <rect x="415" y="55" width="115" height="44" rx="7" fill="#fef3c7" stroke="#d97706" />
+              <text x="472" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Optimizador</text>
+              <text x="472" y="90" text-anchor="middle" font-size="10" fill="#92400e">(Ej. Algoritmo Genético)</text>
+              <line x1="530" y1="77" x2="572" y2="77" stroke="#d97706" stroke-width="2" />
+              <polygon points="572,72 582,77 572,82" fill="#d97706" />
+              <text x="556" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Ajusta</text>
+              <rect x="585" y="55" width="135" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7" />
+              <text x="652" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">Sistema Principal</text>
+              <text x="652" y="90" text-anchor="middle" font-size="10" fill="#0c4a6e">(Ej. Controlador Difuso)</text>
+
+              <!-- C. Jerárquica -->
+              <rect x="15" y="142" width="355" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="30" y="164" font-size="13" font-weight="800" fill="#5b21b6">C. Integración Jerárquica</text>
+              <rect x="75" y="172" width="235" height="32" rx="6" fill="#ede9fe" stroke="#7c3aed" />
+              <text x="192" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Nivel Superior: Planificación Global</text>
+              <line x1="192" y1="204" x2="192" y2="215" stroke="#7c3aed" stroke-width="2" />
+              <rect x="75" y="216" width="235" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" />
+              <text x="192" y="235" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Nivel Inferior: Control Reactivo Fino</text>
+
+              <!-- D. Fusionada / Embebida -->
+              <rect x="390" y="142" width="355" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="405" y="164" font-size="13" font-weight="800" fill="#0f172a">D. Integración Fusionada (Embebida)</text>
+              <rect x="425" y="175" width="285" height="66" rx="10" fill="url(#gradCenter)" />
+              <text x="567" y="203" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Arquitectura Unificada (ANFIS)</text>
+              <text x="567" y="223" text-anchor="middle" font-size="10.5" fill="#e0f2fe">Estructura neuronal + Reglas difusas inseparables</text>
+            </svg>
+            <p class="diagram-caption">Figura 2. Esquemas estructurales de acoplamiento entre paradigmas de cómputo suave.</p>
+          </div>
+        </div>
+
+        <div id="t514" class="subsection">
+          <h3>5.1.4. Ventajas y desafíos de los sistemas híbridos</h3>
+          <div class="grid-2">
+            <div class="callout emerald" style="margin: 0;">
+              <span class="callout-title">Ventajas principales</span>
+              <ul style="margin-bottom: 0;">
+                <li>Mayor precisión y capacidad de generalización ante datos nuevos.</li>
+                <li>Equilibrio entre explicabilidad humana y aprendizaje automático.</li>
+                <li>Menor dependencia de expertos para calibrar parámetros complejos.</li>
+                <li>Alta robustez frente a ruido, incertidumbre y cambios del entorno.</li>
+              </ul>
+            </div>
+            <div class="callout amber" style="margin: 0;">
+              <span class="callout-title">Desafíos técnicos</span>
+              <ul style="margin-bottom: 0;">
+                <li>Diseño arquitectónico más complejo que un modelo individual.</li>
+                <li>Mayor tiempo de entrenamiento y consumo de recursos computacionales.</li>
+                <li>Necesidad de definir interfaces compatibles entre paradigmas.</li>
+                <li>Riesgo de sobreajuste si se incluyen demasiados parámetros libres.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="ejemplo51" class="subsection">
+          <h3>Ejemplo práctico 5.1: Mantenimiento predictivo en motores industriales</h3>
+          <p>
+            Una planta manufacturera desea prevenir fallas en motores eléctricos críticos sin detener innecesariamente la línea de producción. Se implementa un <strong>sistema híbrido secuencial-cooperativo</strong>:
+          </p>
+          <ol>
+            <li><strong>Adquisición y Lógica Difusa:</strong> Sensores miden vibración (mm/s) y temperatura (°C). Un módulo difuso traduce estas mediciones ruidosas en índices lingüísticos de severidad (<em>Normal, Alerta, Crítico</em>).</li>
+            <li><strong>Red Neuronal Artificial:</strong> Recibe los índices difusos junto con el historial de horas de operación para estimar la probabilidad de falla en las próximas 48 horas.</li>
+            <li><strong>Algoritmo Genético:</strong> Optimiza periódicamente los límites de los conjuntos difusos y los pesos iniciales de la red para minimizar tanto los paros no programados como las falsas alarmas.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 5.2 Sistemas neuro-difusos -->
+      <section id="t52" class="section-card">
+        <h2><span class="section-num">5.2</span> Sistemas neuro-difusos</h2>
+
+        <div id="t521" class="subsection">
+          <h3>5.2.1. Fundamentos y sinergia entre redes neuronales y lógica difusa</h3>
+          <p>
+            Un <strong>sistema neuro-difuso</strong> combina las capacidades de aprendizaje conexionista de las redes neuronales artificiales con el razonamiento aproximado basado en reglas lingüísticas de la lógica difusa.
+          </p>
+          <p>
+            En esencia, un sistema neuro-difuso permite que una base de reglas difusas aprenda sus parámetros automáticamente a partir de ejemplos entrada-salida, o bien que una red neuronal pueda interpretarse como un conjunto de reglas comprensibles.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th>Redes Neuronales (RNA)</th>
+                  <th>Lógica Difusa (LD)</th>
+                  <th>Sistema Neuro-Difuso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Aprendizaje de datos</strong></td>
+                  <td>Alto (automático)</td>
+                  <td>Nulo (requiere experto)</td>
+                  <td><strong>Alto (automático)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Interpretabilidad</strong></td>
+                  <td>Baja (caja negra)</td>
+                  <td>Alta (reglas <code>SI-ENTONCES</code>)</td>
+                  <td><strong>Alta (reglas extraíbles)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Uso de conocimiento previo</strong></td>
+                  <td>Difícil de incorporar</td>
+                  <td>Directo mediante reglas</td>
+                  <td><strong>Directo y refinable</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Ajuste de parámetros</strong></td>
+                  <td>Descenso de gradiente</td>
+                  <td>Manual / heurístico</td>
+                  <td><strong>Híbrido (LSE + Gradiente)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="t522" class="subsection">
+          <h3>5.2.2. Tipos de sistemas neuro-difusos</h3>
+          <div class="grid-3">
+            <div class="mini-card">
+              <span class="tag-pill tag-blue">Tipo 1</span>
+              <h4>Neuro-difuso cooperativo</h4>
+              <p>La red neuronal determina parámetros del sistema difuso (como los centros de las funciones de pertenencia o pesos de reglas) durante una fase previa de entrenamiento. Luego, el sistema difuso opera de forma independiente.</p>
+            </div>
+            <div class="mini-card">
+              <span class="tag-pill tag-purple">Tipo 2</span>
+              <h4>Neuro-difuso concurrente</h4>
+              <p>La red neuronal y el motor difuso trabajan simultáneamente de manera continua: la RNA preprocesa datos complejos (como señales o imágenes) para alimentar al sistema difuso, o bien refina su salida final.</p>
+            </div>
+            <div class="mini-card">
+              <span class="tag-pill tag-emerald">Tipo 3</span>
+              <h4>Neuro-difuso integrado</h4>
+              <p>El sistema difuso se implementa directamente como una red neuronal multicapa especializada. Los pesos y nodos representan funciones de pertenencia, operadores lógicos y reglas (ej. <strong>ANFIS</strong>, NEFCON, NEFCLASS).</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t523" class="subsection">
+          <h3>5.2.3. Arquitectura ANFIS (Adaptive Neuro-Fuzzy Inference System)</h3>
+          <p>
+            Propuesta por Jyh-Shing Roger Jang en 1993, <strong>ANFIS</strong> es la arquitectura neuro-difusa integrada más utilizada. Implementa un sistema de inferencia difusa de tipo <strong>Takagi-Sugeno de primer orden</strong> dentro de una red neuronal feedforward de <strong>cinco capas</strong>.
+          </p>
+          <p>
+            Supongamos un sistema con dos entradas (<em>x</em>, <em>y</em>), una salida (<em>f</em>) y dos reglas difusas de Takagi-Sugeno:
+          </p>
+          <div class="formula-box">
+            Regla 1: Si <span class="hl">x es A₁</span> y <span class="hl">y es B₁</span>, entonces <span class="hl">f₁ = p₁x + q₁y + r₁</span><br/>
+            Regla 2: Si <span class="hl">x es A₂</span> y <span class="hl">y es B₂</span>, entonces <span class="hl">f₂ = p₂x + q₂y + r₂</span>
+          </div>
+
+          <!-- Diagrama SVG en Español: Arquitectura ANFIS de 5 capas -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura ANFIS de 5 capas">
+              <!-- Encabezados de Capa -->
+              <text x="55" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Entradas</text>
+              <text x="175" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Capa 1</text>
+              <text x="175" y="38" text-anchor="middle" font-size="10" fill="#64748b">Fuzificación</text>
+              <text x="315" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">Capa 2</text>
+              <text x="315" y="38" text-anchor="middle" font-size="10" fill="#64748b">Reglas (Π)</text>
+              <text x="450" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#7c3aed">Capa 3</text>
+              <text x="450" y="38" text-anchor="middle" font-size="10" fill="#64748b">Normalización (N)</text>
+              <text x="590" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">Capa 4</text>
+              <text x="590" y="38" text-anchor="middle" font-size="10" fill="#64748b">Consecuentes</text>
+              <text x="720" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Capa 5</text>
+              <text x="720" y="38" text-anchor="middle" font-size="10" fill="#64748b">Salida (Σ)</text>
+
+              <!-- Conexiones Entradas -> Capa 1 -->
+              <line x1="72" y1="105" x2="145" y2="75" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="72" y1="105" x2="145" y2="135" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="72" y1="235" x2="145" y2="205" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="72" y1="235" x2="145" y2="265" stroke="#94a3b8" stroke-width="1.6" />
+
+              <!-- Conexiones Capa 1 -> Capa 2 -->
+              <line x1="205" y1="75" x2="295" y2="115" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="205" y1="205" x2="295" y2="115" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="205" y1="135" x2="295" y2="225" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="205" y1="265" x2="295" y2="225" stroke="#94a3b8" stroke-width="1.6" />
+
+              <!-- Conexiones Capa 2 -> Capa 3 -->
+              <line x1="335" y1="115" x2="430" y2="115" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="335" y1="115" x2="430" y2="225" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="335" y1="225" x2="430" y2="115" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="335" y1="225" x2="430" y2="225" stroke="#94a3b8" stroke-width="1.6" />
+
+              <!-- Conexiones Capa 3 -> Capa 4 -->
+              <line x1="470" y1="115" x2="555" y2="115" stroke="#94a3b8" stroke-width="1.6" />
+              <line x1="470" y1="225" x2="555" y2="225" stroke="#94a3b8" stroke-width="1.6" />
+
+              <!-- Conexiones directas x, y -> Capa 4 (punteadas) -->
+              <path d="M 55 88 Q 310 42 565 92" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3" />
+              <path d="M 55 252 Q 310 305 565 248" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3" />
+
+              <!-- Conexiones Capa 4 -> Capa 5 -->
+              <line x1="625" y1="115" x2="700" y2="170" stroke="#94a3b8" stroke-width="1.8" />
+              <line x1="625" y1="225" x2="700" y2="170" stroke="#94a3b8" stroke-width="1.8" />
+
+              <!-- Nodos Entradas -->
+              <circle cx="55" cy="105" r="18" fill="#0f172a" />
+              <text x="55" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">x</text>
+              <circle cx="55" cy="235" r="18" fill="#0f172a" />
+              <text x="55" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">y</text>
+
+              <!-- Nodos Capa 1 (Cuadrados adaptativos) -->
+              <rect x="145" y="57" width="60" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="175" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">A₁</text>
+              <rect x="145" y="117" width="60" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="175" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">A₂</text>
+              <rect x="145" y="187" width="60" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="175" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">B₁</text>
+              <rect x="145" y="247" width="60" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="175" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">B₂</text>
+
+              <!-- Nodos Capa 2 (Círculos fijos Π) -->
+              <circle cx="315" cy="115" r="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <text x="315" y="120" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">Π</text>
+              <circle cx="315" cy="225" r="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <text x="315" y="230" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">Π</text>
+
+              <!-- Nodos Capa 3 (Círculos fijos N) -->
+              <circle cx="450" cy="115" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+              <text x="450" y="120" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">N</text>
+              <circle cx="450" cy="225" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+              <text x="450" y="230" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">N</text>
+
+              <!-- Nodos Capa 4 (Cuadrados adaptativos) -->
+              <rect x="555" y="95" width="70" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+              <text x="590" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">w̄₁ · f₁</text>
+              <rect x="555" y="205" width="70" height="40" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+              <text x="590" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">w̄₂ · f₂</text>
+
+              <!-- Nodo Capa 5 (Círculo fijo Σ) -->
+              <circle cx="720" cy="170" r="22" fill="#0f172a" />
+              <text x="720" y="175" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Σ</text>
+
+              <!-- Leyenda inferior -->
+              <rect x="190" y="305" width="16" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" />
+              <text x="213" y="317" font-size="11" fill="#334155">Nodo adaptativo (parámetros entrenables)</text>
+              <circle cx="455" cy="313" r="8" fill="#e0f2fe" stroke="#0284c7" />
+              <text x="470" y="317" font-size="11" fill="#334155">Nodo fijo (operación matemática)</text>
+            </svg>
+            <p class="diagram-caption">Figura 3. Estructura de 5 capas de la red adaptativa ANFIS (cuadrados = nodos adaptativos; círculos = nodos fijos).</p>
+          </div>
+
+          <ol>
+            <li><strong>Capa 1 (Fuzificación — nodos adaptativos):</strong> Cada nodo calcula el grado de pertenencia de la entrada a una etiqueta lingüística (por ejemplo, mediante una función gaussiana o campana generalizada): <code>O₁,ᵢ = μAᵢ(x)</code>. Los parámetros que definen la forma de estas curvas se llaman <em>parámetros de premisa</em>.</li>
+            <li><strong>Capa 2 (Fuerza de disparo de reglas — nodos fijos Π):</strong> Multiplica las señales entrantes para evaluar el antecedente de cada regla mediante una T-norma: <code>wᵢ = μAᵢ(x) · μBᵢ(y)</code>.</li>
+            <li><strong>Capa 3 (Normalización — nodos fijos N):</strong> Calcula la proporción entre la fuerza de disparo de la regla <em>i</em> y la suma de fuerzas de todas las reglas: <code>w̄ᵢ = wᵢ / (w₁ + w₂)</code>.</li>
+            <li><strong>Capa 4 (Consecuentes — nodos adaptativos):</strong> Multiplica la fuerza normalizada por la función lineal de Takagi-Sugeno: <code>O₄,ᵢ = w̄ᵢ · fᵢ = w̄ᵢ · (pᵢx + qᵢy + rᵢ)</code>. Los coeficientes <code>{pᵢ, qᵢ, rᵢ}</code> se conocen como <em>parámetros consecuentes</em>.</li>
+            <li><strong>Capa 5 (Salida global — nodo fijo Σ):</strong> Suma todas las contribuciones individuales para generar la salida nítida final: <code>f = ∑ w̄ᵢ · fᵢ</code>.</li>
+          </ol>
+        </div>
+
+        <div id="t524" class="subsection">
+          <h3>5.2.4. Algoritmo de aprendizaje híbrido</h3>
+          <p>
+            Una de las mayores innovaciones de ANFIS es su <strong>algoritmo de aprendizaje híbrido</strong>, que combina Mínimos Cuadrados (LSE) y Descenso de Gradiente (Backpropagation) en cada época de entrenamiento para acelerar la convergencia:
+          </p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fase de la época</th>
+                  <th>Parámetros de premisa (Capa 1)</th>
+                  <th>Parámetros consecuentes (Capa 4)</th>
+                  <th>Método matemático</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pasada hacia adelante (Forward Pass)</strong></td>
+                  <td>Fijos</td>
+                  <td><strong>Se actualizan</strong></td>
+                  <td>Estimación por Mínimos Cuadrados (LSE)</td>
+                </tr>
+                <tr>
+                  <td><strong>Pasada hacia atrás (Backward Pass)</strong></td>
+                  <td><strong>Se actualizan</strong></td>
+                  <td>Fijos</td>
+                  <td>Descenso de Gradiente (Backpropagation)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="ejemplo52" class="subsection">
+          <h3>Ejemplo práctico 5.2: Climatización inteligente en un aula universitaria con ANFIS</h3>
+          <p>
+            Supongamos un sistema ANFIS que regula la potencia del aire acondicionado (<code>0%</code> a <code>100%</code>) a partir de dos variables: temperatura exterior (<code>x = 32 °C</code>) y número de estudiantes en el aula (<code>y = 35 alumnos</code>).
+          </p>
+          <ul>
+            <li><strong>Capa 1 (Fuzificación):</strong> Para temperatura «Alta» se obtiene <code>μA₁(32) = 0.80</code> y para «Moderada» <code>μA₂(32) = 0.20</code>. Para ocupación «Llena» se obtiene <code>μB₁(35) = 0.90</code> y para «Media» <code>μB₂(35) = 0.10</code>.</li>
+            <li><strong>Capa 2 (Fuerza de disparo):</strong>
+              <code>w₁ = 0.80 × 0.90 = 0.72</code> (Regla 1: Alta y Llena)<br/>
+              <code>w₂ = 0.20 × 0.10 = 0.02</code> (Regla 2: Moderada y Media)
+            </li>
+            <li><strong>Capa 3 (Normalización):</strong>
+              <code>w̄₁ = 0.72 / (0.72 + 0.02) = 0.973</code><br/>
+              <code>w̄₂ = 0.02 / (0.72 + 0.02) = 0.027</code>
+            </li>
+            <li><strong>Capa 4 (Consecuentes entrenados):</strong> Supongamos <code>f₁ = 88%</code> y <code>f₂ = 45%</code>. Entonces <code>w̄₁·f₁ = 85.62%</code> y <code>w̄₂·f₂ = 1.22%</code>.</li>
+            <li><strong>Capa 5 (Salida nítida):</strong> <code>f = 85.62 + 1.22 = 86.84%</code> de potencia de enfriamiento.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5.3 Algoritmos genéticos combinados con otras técnicas -->
+      <section id="t53" class="section-card">
+        <h2><span class="section-num">5.3</span> Algoritmos genéticos combinados con otras técnicas</h2>
+
+        <div id="t531" class="subsection">
+          <h3>5.3.1. Algoritmos genéticos + Lógica difusa (Sistemas Difusos Genéticos)</h3>
+          <p>
+            Cuando se diseñan controladores o clasificadores difusos complejos, definir manualmente decenas de reglas y ajustar los vértices de cada función de pertenencia resulta sumamente difícil. Los <strong>Sistemas Difusos Genéticos (GFS, por sus siglas en inglés)</strong> utilizan algoritmos genéticos para automatizar este proceso evolutivo.
+          </p>
+          <p>Existen tres niveles principales de optimización genética sobre un sistema difuso:</p>
+          <ul>
+            <li><strong>Sintonización de funciones de pertenencia (Tuning):</strong> El cromosoma codifica con números reales los parámetros (vértices <code>a, b, c</code> de triángulos o centros y desviaciones <code>μ, σ</code> de gaussianas) manteniendo fija la base de reglas.</li>
+            <li><strong>Aprendizaje de la base de reglas:</strong> El algoritmo genético selecciona las reglas más relevantes o genera nuevas reglas <code>SI - ENTONCES</code> mediante enfoques clásicos:
+              <ul>
+                <li><em>Enfoque Michigan:</em> Cada individuo de la población representa una única regla difusa; la población completa forma la base de reglas.</li>
+                <li><em>Enfoque Pittsburgh:</em> Cada cromosoma codifica una base de reglas completa, evaluándose el desempeño integral de cada conjunto de reglas.</li>
+              </ul>
+            </li>
+            <li><strong>Aprendizaje simultáneo:</strong> El cromosoma contiene tanto los parámetros de los conjuntos difusos como la estructura de las reglas.</li>
+          </ul>
+
+          <!-- Diagrama SVG en Español: AG + Lógica Difusa -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo evolutivo de un Sistema Difuso Genético">
+              <!-- Paso 1: Población de cromosomas -->
+              <rect x="20" y="30" width="165" height="65" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+              <text x="102" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">1. Población AG</text>
+              <text x="102" y="75" text-anchor="middle" font-size="10.5" fill="#334155">Cromosomas con parámetros</text>
+              <text x="102" y="88" text-anchor="middle" font-size="10.5" fill="#334155">y reglas difusas</text>
+
+              <line x1="185" y1="62" x2="225" y2="62" stroke="#059669" stroke-width="2" />
+              <polygon points="225,57 235,62 225,67" fill="#059669" />
+
+              <!-- Paso 2: Controlador Difuso -->
+              <rect x="237" y="30" width="165" height="65" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <text x="319" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">2. Sistema Difuso</text>
+              <text x="319" y="75" text-anchor="middle" font-size="10.5" fill="#334155">Ejecuta inferencia sobre</text>
+              <text x="319" y="88" text-anchor="middle" font-size="10.5" fill="#334155">el problema o planta</text>
+
+              <line x1="402" y1="62" x2="442" y2="62" stroke="#0284c7" stroke-width="2" />
+              <polygon points="442,57 452,62 442,67" fill="#0284c7" />
+
+              <!-- Paso 3: Función de Aptitud -->
+              <rect x="454" y="30" width="165" height="65" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="536" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">3. Evaluación (Fitness)</text>
+              <text x="536" y="75" text-anchor="middle" font-size="10.5" fill="#334155">Mide error (MSE / ITAE)</text>
+              <text x="536" y="88" text-anchor="middle" font-size="10.5" fill="#334155">y calcula aptitud</text>
+
+              <!-- Retorno evolutivo -->
+              <path d="M 536 95 L 536 165 L 102 165 L 102 103" fill="none" stroke="#d97706" stroke-width="2" />
+              <polygon points="97,105 102,95 107,105" fill="#d97706" />
+
+              <rect x="205" y="143" width="240" height="44" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <text x="325" y="163" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">4. Operadores Genéticos</text>
+              <text x="325" y="178" text-anchor="middle" font-size="10.5" fill="#92400e">Selección · Cruce · Mutación</text>
+
+              <!-- Salida final -->
+              <line x1="619" y1="62" x2="655" y2="62" stroke="#0f172a" stroke-width="2" />
+              <polygon points="655,57 665,62 655,67" fill="#0f172a" />
+              <rect x="667" y="35" width="75" height="54" rx="8" fill="#0f172a" />
+              <text x="704" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Sistema</text>
+              <text x="704" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#38bdf8">Óptimo</text>
+            </svg>
+            <p class="diagram-caption">Figura 4. Optimización evolutiva de la base de conocimiento de un sistema difuso mediante algoritmos genéticos.</p>
+          </div>
+        </div>
+
+        <div id="t532" class="subsection">
+          <h3>5.3.2. Algoritmos genéticos + Redes neuronales (Neuroevolución)</h3>
+          <p>
+            La combinación de algoritmos genéticos y redes neuronales artificiales, conocida como <strong>neuroevolución</strong>, permite superar las limitaciones del entrenamiento basado exclusivamente en gradientes (como quedar atrapado en mínimos locales o requerir funciones de activación diferenciables):
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>1. Entrenamiento de pesos sinápticos</h4>
+              <p>Cada cromosoma representa el vector completo de pesos y sesgos de la red neuronal. La aptitud es el inverso del error de predicción. Es ideal en aprendizaje por refuerzo donde no existen etiquetas exactas paso a paso.</p>
+            </div>
+            <div class="mini-card">
+              <h4>2. Diseño de arquitectura y topología</h4>
+              <p>El AG busca automáticamente el número óptimo de capas ocultas, cantidad de neuronas por capa y funciones de activación (algoritmos como <strong>NEAT</strong> evolucionan tanto topología como pesos).</p>
+            </div>
+            <div class="mini-card">
+              <h4>3. Selección evolutiva de características</h4>
+              <p>Un cromosoma binario (<code>1</code> = usar variable, <code>0</code> = descartar) filtra decenas de columnas ruidosas antes de alimentar la red neuronal, reduciendo el sobreajuste y el tiempo de entrenamiento.</p>
+            </div>
+            <div class="mini-card">
+              <h4>4. Ajuste de hiperparámetros</h4>
+              <p>Optimización simultánea de la tasa de aprendizaje, factor de momento, tasa de <em>dropout</em> y tamaño de lote (<em>batch size</em>) para maximizar la precisión en validación cruzada.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t533" class="subsection">
+          <h3>5.3.3. Sistemas híbridos triples (Neuro-Difuso-Genético)</h3>
+          <p>
+            En problemas de alta complejidad industrial o científica se integran las tres técnicas simultáneamente en una arquitectura <strong>Neuro-Difuso-Genética</strong>:
+          </p>
+          <div class="callout purple">
+            <span class="callout-title">¿Cómo colaboran las tres técnicas juntas?</span>
+            <ol style="margin-bottom: 0;">
+              <li><strong>Lógica difusa:</strong> Estructura el problema en reglas lingüísticas interpretables y maneja la incertidumbre de los sensores.</li>
+              <li><strong>Red neuronal (ANFIS):</strong> Realiza el ajuste fino rápido de los parámetros locales mediante aprendizaje supervisado con datos históricos.</li>
+              <li><strong>Algoritmo genético:</strong> Supervisa a nivel global la selección de variables de entrada, el número óptimo de reglas y la prevención de mínimos locales en la estructura neuro-difusa.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div id="t534" class="subsection">
+          <h3>5.3.4. Aplicaciones reales e implementación práctica en Python</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sector</th>
+                  <th>Combinación híbrida</th>
+                  <th>Problema resuelto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Energía y sustentabilidad</strong></td>
+                  <td>ANFIS + Algoritmo Genético</td>
+                  <td>Pronóstico de generación solar/eólica y gestión inteligente de microrredes eléctricas</td>
+                </tr>
+                <tr>
+                  <td><strong>Medicina y salud</strong></td>
+                  <td>AG (selección) + Red Neuronal / Difusa</td>
+                  <td>Diagnóstico temprano de patologías y clasificación de señales biomédicas (ECG/EEG)</td>
+                </tr>
+                <tr>
+                  <td><strong>Robótica y transporte</strong></td>
+                  <td>Control Difuso + Neuroevolución</td>
+                  <td>Navegación autónoma con evasión de obstáculos y control de frenado antibloqueo (ABS)</td>
+                </tr>
+                <tr>
+                  <td><strong>Manufactura e industria</strong></td>
+                  <td>Neuro-Difuso-Genético</td>
+                  <td>Control de calidad automatizado, detección de fallas y optimización de consumo energético</td>
+                </tr>
+                <tr>
+                  <td><strong>Finanzas y logística</strong></td>
+                  <td>AG + Lógica Difusa + RNA</td>
+                  <td>Evaluación de riesgo crediticio, detección de fraude y predicción de demanda</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Ejemplo en Python: Optimización Genética de un Controlador Difuso de Riego</h4>
+          <p>
+            El siguiente script implementa un <strong>Sistema Híbrido (Algoritmo Genético + Lógica Difusa)</strong> en Python puro (compatible con Google Colab) que ajusta automáticamente el punto medio de la función de pertenencia «Humedad Óptima» para minimizar el error de riego respecto a mediciones reales de cultivo:
+          </p>
+
+          <div class="code-container">
+            <div class="code-header">
+              <span class="code-lang">Python 3 · Sistema Difuso-Genético (AG + Lógica Difusa)</span>
+              <button type="button" class="copy-btn" id="copyCodeBtn">Copiar código</button>
+            </div>
+            <pre id="pythonCode">import random
+
+# Datos históricos: (humedad_suelo_%, riego_ideal_litros)
+datos_entrenamiento = [
+    (15, 9.0), (25, 7.8), (35, 6.2), (45, 5.0),
+    (55, 3.8), (65, 2.2), (75, 1.0), (85, 0.2)
+]
+
+def pertenencia_triangular(x, a, b, c):
+    """Calcula el grado de pertenencia triangular en [a, b, c]."""
+    if x &lt;= a or x &gt;= c:
+        return 0.0
+    elif a &lt; x &lt;= b:
+        return (x - a) / (b - a)
+    else:
+        return (c - x) / (c - b)
+
+def sistema_difuso(humedad, centro_medio):
+    """
+    Motor de inferencia difuso tipo Sugeno de 3 reglas:
+    - Si humedad es Seca -&gt; salida = 9.5 L
+    - Si humedad es Media (centro optimizable por AG) -&gt; salida = 5.0 L
+    - Si humedad es Húmeda -&gt; salida = 0.0 L
+    """
+    mu_seca = pertenencia_triangular(humedad, -1, 10, centro_medio)
+    mu_media = pertenencia_triangular(humedad, 15, centro_medio, 85)
+    mu_humeda = pertenencia_triangular(humedad, centro_medio, 90, 105)
+
+    suma_pesos = mu_seca + mu_media + mu_humeda
+    if suma_pesos == 0:
+        return 5.0
+
+    # Defuzificación por promedio ponderado (Takagi-Sugeno)
+    salida = (mu_seca * 9.5 + mu_media * 5.0 + mu_humeda * 0.0) / suma_pesos
+    return salida
+
+def evaluar_aptitud(centro_medio):
+    """Minimiza el Error Cuadrático Medio (MSE) sobre los datos reales."""
+    error_total = 0.0
+    for humedad, ideal in datos_entrenamiento:
+        prediccion = sistema_difuso(humedad, centro_medio)
+        error_total += (ideal - prediccion) ** 2
+    mse = error_total / len(datos_entrenamiento)
+    return 1.0 / (1.0 + mse), mse
+
+# Algoritmo Genético para optimizar el parámetro 'centro_medio' en [25, 75]
+random.seed(42)
+poblacion = [random.uniform(25.0, 75.0) for _ in range(12)]
+
+for gen in range(1, 21):
+    evaluados = [(ind, *evaluar_aptitud(ind)) for ind in poblacion]
+    evaluados.sort(key=lambda item: item[1], reverse=True)
+
+    mejor_param, mejor_fit, mejor_mse = evaluados[0]
+    if gen in (1, 5, 10, 20):
+        print(f"Gen {gen:02d} | Centro óptimo: {mejor_param:.2f}% | MSE: {mejor_mse:.4f}")
+
+    # Selección elitista + cruce aritmético + mutación gaussiana
+    nueva_poblacion = [evaluados[0][0], evaluados[1][0]]
+    while len(nueva_poblacion) &lt; len(poblacion):
+        p1 = random.choice(evaluados[:5])[0]
+        p2 = random.choice(evaluados[:5])[0]
+        hijo = 0.5 * (p1 + p2) + random.gauss(0, 1.5)
+        hijo = max(25.0, min(75.0, hijo))
+        nueva_poblacion.append(hijo)
+    poblacion = nueva_poblacion</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulador Interactivo -->
+      <section id="simulador" class="section-card">
+        <h2>Simulador interactivo: Sistema Híbrido de Riego Inteligente</h2>
+        <p>
+          Experimenta cómo interactúan las tres capas de un sistema híbrido en tiempo real. Modifica las lecturas de los sensores y el factor de ajuste evolutivo para observar cómo se transforman los grados de pertenencia difusos, la ponderación neuronal y la decisión final de riego.
+        </p>
+
+        <div class="simulator-panel">
+          <div class="sim-controls">
+            <div class="sim-control">
+              <label for="simHumedad">
+                <span>Humedad del suelo (Sensor 1)</span>
+                <span id="valHumedad">35 %</span>
+              </label>
+              <input type="range" id="simHumedad" min="0" max="100" value="35" />
+            </div>
+
+            <div class="sim-control">
+              <label for="simTemp">
+                <span>Temperatura ambiente (Sensor 2)</span>
+                <span id="valTemp">30 °C</span>
+              </label>
+              <input type="range" id="simTemp" min="5" max="45" value="30" />
+            </div>
+
+            <div class="sim-control">
+              <label for="simPesoAG">
+                <span>Factor de optimización AG (Peso α)</span>
+                <span id="valPesoAG">1.05</span>
+              </label>
+              <input type="range" id="simPesoAG" min="0.80" max="1.25" step="0.01" value="1.05" />
+            </div>
+          </div>
+
+          <div class="sim-stages">
+            <div class="sim-stage-card">
+              <h5>1. Etapa Lógica Difusa</h5>
+              <div class="sim-value" id="outFuzzy">Seco (0.65)</div>
+              <p style="font-size: 0.8rem; margin: 0.25rem 0 0; color: var(--text-muted);" id="outFuzzyDesc">Grado de necesidad hídrica lingüística</p>
+            </div>
+            <div class="sim-stage-card">
+              <h5>2. Inferencia Neuro-Difusa</h5>
+              <div class="sim-value" id="outNeuro">6.42 L/m²</div>
+              <p style="font-size: 0.8rem; margin: 0.25rem 0 0; color: var(--text-muted);">Salida ponderada Takagi-Sugeno</p>
+            </div>
+            <div class="sim-stage-card">
+              <h5>3. Salida Optimizada (AG)</h5>
+              <div class="sim-value" style="color: var(--accent-emerald);" id="outFinal">6.74 L/m²</div>
+              <p style="font-size: 0.8rem; margin: 0.25rem 0 0; color: var(--text-muted);" id="outAction">Acción: Riego moderado-alto activado</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen de la unidad -->
+      <section id="resumen" class="section-card">
+        <h2>Resumen de la unidad</h2>
+        <ul>
+          <li>Los <strong>sistemas híbridos de cómputo suave</strong> integran dos o más técnicas inteligentes para superar las limitaciones individuales de cada paradigma.</li>
+          <li>La integración puede estructurarse de forma <strong>secuencial, cooperativa, jerárquica o fusionada</strong>, dependiendo de cómo fluye la información y cómo se ajustan los parámetros.</li>
+          <li>Los <strong>sistemas neuro-difusos</strong> (como <strong>ANFIS</strong>) unen la capacidad de aprendizaje automático de las redes neuronales con la interpretabilidad de las reglas difusas <code>SI - ENTONCES</code>, entrenándose mediante un algoritmo híbrido de <em>Mínimos Cuadrados</em> y <em>Descenso de Gradiente</em>.</li>
+          <li>La combinación de <strong>algoritmos genéticos</strong> con lógica difusa (GFS) o redes neuronales (neuroevolución) permite optimizar bases de reglas, funciones de pertenencia, pesos sinápticos, topologías y selección de características sin depender del cálculo de derivadas.</li>
+        </ul>
+      </section>
+
+      <!-- Autoevaluación Interactiva -->
+      <section id="quiz" class="section-card">
+        <h2>Autoevaluación interactiva</h2>
+        <p>Selecciona la respuesta correcta para cada pregunta y verifica tu comprensión de la Unidad 5.</p>
+
+        <form id="quizForm">
+          <div class="quiz-item" data-correct="b">
+            <div class="quiz-question">1. ¿Cuál es el objetivo principal de desarrollar un sistema híbrido de cómputo suave?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q1" value="a" /> Reemplazar por completo las matemáticas exactas por cálculos aleatorios.</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="b" /> Compensar las limitaciones de una técnica mediante las fortalezas de otra para resolver problemas complejos.</label>
+              <label class="quiz-option"><input type="radio" name="q1" value="c" /> Ejecutar tres algoritmos distintos por separado y elegir siempre el más lento.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-correct="c">
+            <div class="quiz-question">2. En la clasificación de arquitecturas híbridas, ¿cómo funciona la integración cooperativa?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q2" value="a" /> Ambas técnicas se fusionan en una sola matriz matemática inseparable.</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="b" /> Una técnica opera en un nivel estratégico superior y otra en un nivel reactivo inferior.</label>
+              <label class="quiz-option"><input type="radio" name="q2" value="c" /> Una técnica prepara o ajusta los parámetros de otra (ej. un AG optimiza conjuntos difusos), manteniendo su identidad independiente.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-correct="a">
+            <div class="quiz-question">3. ¿Qué tipo de modelo de inferencia difusa implementa la arquitectura ANFIS de 5 capas?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q3" value="a" /> Modelo de Takagi-Sugeno de primer orden.</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="b" /> Modelo booleano binario clásico.</label>
+              <label class="quiz-option"><input type="radio" name="q3" value="c" /> Modelo puramente evolutivo sin funciones de pertenencia.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-correct="b">
+            <div class="quiz-question">4. Durante el aprendizaje híbrido de ANFIS, ¿qué ocurre en la pasada hacia adelante (Forward Pass)?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q4" value="a" /> Se modifican los parámetros de premisa mediante descenso de gradiente.</label>
+              <label class="quiz-option"><input type="radio" name="q4" value="b" /> Los parámetros de premisa permanecen fijos y los parámetros consecuentes se estiman mediante Mínimos Cuadrados (LSE).</label>
+              <label class="quiz-option"><input type="radio" name="q4" value="c" /> Se aplican operadores de cruce y mutación sobre la Capa 5.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-correct="c">
+            <div class="quiz-question">5. En los Sistemas Difusos Genéticos (GFS), ¿en qué consiste el enfoque Pittsburgh?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q5" value="a" /> Cada individuo representa una sola regla difusa aislada.</label>
+              <label class="quiz-option"><input type="radio" name="q5" value="b" /> Se eliminan todas las reglas y solo se entrenan neuronas convolucionales.</label>
+              <label class="quiz-option"><input type="radio" name="q5" value="c" /> Cada cromosoma codifica una base de reglas completa que se evalúa integralmente.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-correct="a">
+            <div class="quiz-question">6. ¿Qué ventaja ofrece la neuroevolución (AG + Redes Neuronales) frente al entrenamiento tradicional con backpropagation?</div>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q6" value="a" /> No requiere que la función de error sea diferenciable y permite optimizar simultáneamente topología, pesos y selección de características.</label>
+              <label class="quiz-option"><input type="radio" name="q6" value="b" /> Garantiza convergencia en una sola iteración sin evaluar aptitud.</label>
+              <label class="quiz-option"><input type="radio" name="q6" value="c" /> Elimina la necesidad de datos o simulación del problema.</label>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button type="button" class="btn-primary" id="gradeQuizBtn">Calificar autoevaluación</button>
+          <div class="quiz-result-banner" id="quizResultBanner"></div>
+        </form>
+      </section>
+
+      <!-- Bibliografía -->
+      <section id="bibliografia" class="section-card">
+        <h2>Bibliografía recomendada</h2>
+        <ul>
+          <li><strong>Jang, J.-S. R., Sun, C.-T., &amp; Mizutani, E.</strong> (1997). <em>Neuro-Fuzzy and Soft Computing: A Computational Approach to Learning and Machine Intelligence</em>. Prentice Hall.</li>
+          <li><strong>Jang, J.-S. R.</strong> (1993). ANFIS: Adaptive-Network-Based Fuzzy Inference System. <em>IEEE Transactions on Systems, Man, and Cybernetics</em>, 23(3), 665–685.</li>
+          <li><strong>Cordón, O., Herrera, F., Hoffmann, F., &amp; Magdalena, L.</strong> (2001). <em>Genetic Fuzzy Systems: Evolutionary Tuning and Learning of Fuzzy Knowledge Bases</em>. World Scientific.</li>
+          <li><strong>Negnevitsky, M.</strong> (2011). <em>Artificial Intelligence: A Guide to Intelligent Systems</em> (3.ª ed.). Addison-Wesley.</li>
+          <li><strong>Ponce Cruz, P.</strong> (2010). <em>Inteligencia Artificial con Aplicaciones a la Ingeniería</em>. Alfaomega.</li>
+          <li><strong>Zadeh, L. A.</strong> (1994). Fuzzy Logic, Neural Networks, and Soft Computing. <em>Communications of the ACM</em>, 37(3), 77–84.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de página -->
+  <footer>
+    <p><strong>Cómputo Suave · Unidad 5. Sistemas Híbridos</strong></p>
+    <p>Material didáctico universitario · Ingeniería en Tecnologías de la Información</p>
+  </footer>
+
+  <!-- JavaScript Interactivo -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menú móvil (abrir / cerrar)
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+      function toggleMobileMenu(forceClose = false) {
+        if (forceClose) {
+          sidebar.classList.remove('open');
+          sidebarBackdrop.classList.remove('open');
+        } else {
+          sidebar.classList.toggle('open');
+          sidebarBackdrop.classList.toggle('open');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      sidebarBackdrop.addEventListener('click', () => toggleMobileMenu(true));
+
+      document.querySelectorAll('.sidebar-nav a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 960) toggleMobileMenu(true);
+        });
+      });
+
+      // 2. Contraer / expandir grupos del menú lateral
+      document.querySelectorAll('.nav-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          btn.closest('.nav-group').classList.toggle('collapsed');
+        });
+      });
+
+      // 3. Filtro de búsqueda en tiempo real dentro del menú lateral
+      const menuSearch = document.getElementById('menuSearch');
+      const navGroups = document.querySelectorAll('.nav-group');
+
+      menuSearch.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        navGroups.forEach(group => {
+          const text = group.textContent.toLowerCase();
+          if (!query || text.includes(query)) {
+            group.style.display = '';
+            if (query) group.classList.remove('collapsed');
+          } else {
+            group.style.display = 'none';
+          }
+        });
+      });
+
+      // 4. Scroll-Spy y barra de progreso de lectura
+      const sections = document.querySelectorAll('main section[id], main div.subsection[id]');
+      const navLinks = document.querySelectorAll('.sidebar-nav a');
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+
+      function updateScrollState() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${progress}%`;
+
+        let currentId = '';
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 140) {
+            currentId = sec.id;
+          }
+        });
+
+        if (currentId) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentId}`) {
+              link.classList.add('active');
+              const parentGroup = link.closest('.nav-group');
+              if (parentGroup) {
+                parentGroup.classList.remove('collapsed');
+                const parentMainLink = parentGroup.querySelector(':scope > .nav-link');
+                if (parentMainLink) parentMainLink.classList.add('active');
+              }
+            }
+          });
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // 5. Simulador Interactivo del Sistema Híbrido
+      const simHumedad = document.getElementById('simHumedad');
+      const simTemp = document.getElementById('simTemp');
+      const simPesoAG = document.getElementById('simPesoAG');
+
+      function updateSimulator() {
+        const h = parseFloat(simHumedad.value);
+        const t = parseFloat(simTemp.value);
+        const alpha = parseFloat(simPesoAG.value);
+
+        document.getElementById('valHumedad').textContent = `${h} %`;
+        document.getElementById('valTemp').textContent = `${t} °C`;
+        document.getElementById('valPesoAG').textContent = alpha.toFixed(2);
+
+        // Fuzificación de humedad
+        const muSeco = Math.max(0, Math.min(1, (65 - h) / 50));
+        const muHumedo = Math.max(0, Math.min(1, (h - 35) / 50));
+        const muCalor = Math.max(0, Math.min(1, (t - 18) / 22));
+
+        let etiqueta = 'Óptimo';
+        let grado = (1 - Math.abs(h - 50) / 50).toFixed(2);
+        if (muSeco > 0.55) {
+          etiqueta = 'Seco';
+          grado = muSeco.toFixed(2);
+        } else if (muHumedo > 0.55) {
+          etiqueta = 'Húmedo';
+          grado = muHumedo.toFixed(2);
+        }
+
+        document.getElementById('outFuzzy').textContent = `${etiqueta} (${grado})`;
+
+        // Inferencia Takagi-Sugeno ponderada
+        const salidaBase = (muSeco * 8.5 + (1 - muHumedo) * 2.2 + muCalor * 2.5);
+        const salidaNeuro = Math.max(0, salidaBase);
+        const salidaOptimizada = Math.max(0, salidaNeuro * alpha);
+
+        document.getElementById('outNeuro').textContent = `${salidaNeuro.toFixed(2)} L/m²`;
+        document.getElementById('outFinal').textContent = `${salidaOptimizada.toFixed(2)} L/m²`;
+
+        const outAction = document.getElementById('outAction');
+        if (salidaOptimizada < 1.5) {
+          outAction.textContent = 'Acción: Válvulas cerradas (ahorro hídrico)';
+        } else if (salidaOptimizada < 5.0) {
+          outAction.textContent = 'Acción: Riego ligero de mantenimiento';
+        } else {
+          outAction.textContent = 'Acción: Riego profundo activado';
+        }
+      }
+
+      [simHumedad, simTemp, simPesoAG].forEach(input => {
+        input.addEventListener('input', updateSimulator);
+      });
+      updateSimulator();
+
+      // 6. Botón copiar código Python
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+      const pythonCode = document.getElementById('pythonCode');
+
+      copyCodeBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(pythonCode.textContent).then(() => {
+          const original = copyCodeBtn.textContent;
+          copyCodeBtn.textContent = '¡Copiado!';
+          setTimeout(() => { copyCodeBtn.textContent = original; }, 1800);
+        });
+      });
+
+      // 7. Calificación automática del cuestionario
+      const gradeQuizBtn = document.getElementById('gradeQuizBtn');
+      const quizResultBanner = document.getElementById('quizResultBanner');
+
+      const explicaciones = {
+        q1: 'Correcto: los sistemas híbridos combinan técnicas para que las fortalezas de una compensen las debilidades de otra.',
+        q2: 'Correcto: en la integración cooperativa una técnica ajusta parámetros de otra manteniendo sus estructuras separadas.',
+        q3: 'Correcto: ANFIS implementa reglas difusas tipo Takagi-Sugeno de primer orden dentro de una red de 5 capas.',
+        q4: 'Correcto: en el Forward Pass se fijan las premisas y se calculan los consecuentes lineales por Mínimos Cuadrados.',
+        q5: 'Correcto: en el enfoque Pittsburgh cada cromosoma representa una base completa de reglas difusas.',
+        q6: 'Correcto: los algoritmos genéticos no requieren derivadas y pueden evolucionar arquitectura, pesos y características.'
+      };
+
+      gradeQuizBtn.addEventListener('click', () => {
+        const items = document.querySelectorAll('.quiz-item');
+        let score = 0;
+
+        items.forEach((item, index) => {
+          const qName = `q${index + 1}`;
+          const correctVal = item.dataset.correct;
+          const selected = item.querySelector(`input[name="${qName}"]:checked`);
+          const feedback = item.querySelector('.quiz-feedback');
+          const options = item.querySelectorAll('.quiz-option');
+
+          options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+          feedback.style.display = 'block';
+
+          if (selected) {
+            const parentLabel = selected.closest('.quiz-option');
+            if (selected.value === correctVal) {
+              score++;
+              parentLabel.classList.add('correct');
+              feedback.style.background = '#ecfdf5';
+              feedback.style.color = '#065f46';
+              feedback.textContent = explicaciones[qName];
+            } else {
+              parentLabel.classList.add('incorrect');
+              item.querySelector(`input[value="${correctVal}"]`).closest('.quiz-option').classList.add('correct');
+              feedback.style.background = '#fef2f2';
+              feedback.style.color = '#991b1b';
+              feedback.textContent = `Incorrecto. ${explicaciones[qName]}`;
+            }
+          } else {
+            item.querySelector(`input[value="${correctVal}"]`).closest('.quiz-option').classList.add('correct');
+            feedback.style.background = '#fffbeb';
+            feedback.style.color = '#92400e';
+            feedback.textContent = `Sin responder. ${explicaciones[qName]}`;
+          }
+        });
+
+        quizResultBanner.style.display = 'block';
+        quizResultBanner.style.background = score >= 5 ? '#ecfdf5' : '#eff6ff';
+        quizResultBanner.style.color = score >= 5 ? '#065f46' : '#1e3a8a';
+        quizResultBanner.style.border = score >= 5 ? '1px solid #10b981' : '1px solid #2563eb';
+        quizResultBanner.textContent = `Resultado obtenido: ${score} de ${items.length} aciertos (${Math.round((score / items.length) * 100)}%).`;
+      });
+    });
+  </script>
+</body>
+</html>
