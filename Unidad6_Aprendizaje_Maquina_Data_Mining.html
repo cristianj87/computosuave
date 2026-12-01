@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Material didáctico de Cómputo Suave: Aprendizaje de Máquina y Minería de Datos.">
+<title>Unidad 6 | Aprendizaje de Máquina y Data Mining</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#16a6b6;--ink:#233447;--muted:#607286;--bg:#f3f7fb;--paper:#fff;--line:#dce6ef;--gold:#f3b544;--green:#21865b;--shadow:0 12px 32px rgba(16,36,58,.09)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(120deg,#102a43,#08618d,#087b69);color:white;padding:48px 24px}.hero>div{max-width:1200px;margin:auto}.hero small{letter-spacing:.15em;text-transform:uppercase;color:#b9e8ff;font-weight:bold}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}.hero p{max-width:850px;color:#e5f4ff}.tags span{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:5px 12px;margin:5px 5px 0 0;font-size:.85rem}
+header{background:linear-gradient(120deg,#10243a,#155c91 65%,#16a6b6);color:white;padding:42px max(24px,calc((100% - 1180px)/2)) 38px}
+header .eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#bdeaf0}
+header h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.12;margin:12px 0}
+header p{max-width:850px;color:#e4f3fa;font-size:1.08rem;margin:0}
+.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:275px minmax(0,1fr);gap:26px;padding:28px 22px}
+nav{position:sticky;top:18px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow:auto}
+nav h2{font-size:1rem;margin:0 0 12px;color:var(--navy)}
+nav a{display:block;text-decoration:none;color:#42566b;padding:8px 10px;border-radius:8px;font-size:.91rem}
+nav a:hover,nav a.active{background:#e9f4fb;color:#075c99;font-weight:700}
+nav .sub{padding-left:22px;font-size:.85rem}
+.progress{height:7px;background:#e7edf3;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+main{min-width:0}
+section{background:var(--paper);padding:30px clamp(20px,4vw,42px);border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:1.75rem;color:var(--navy);line-height:1.25;margin:0 0 18px}
+h3{font-size:1.25rem;color:#155c91;margin:26px 0 10px}
+h4{font-size:1.03rem;color:var(--navy);margin:18px 0 7px}
+p{margin:10px 0}
+.lead{font-size:1.08rem;color:#42566b}
+.kicker{font-size:.77rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fbfdff}
+.card strong{display:block;color:var(--navy);margin-bottom:5px}
+.note{border-left:4px solid var(--cyan);background:#edf8fa;padding:14px 17px;border-radius:0 10px 10px 0;margin:18px 0}
+.warn{border-left-color:var(--gold);background:#fff8e9}
+.good{border-left-color:var(--green);background:#eef8f2}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#eaf3fa;color:#153e60}
+code,pre{font-family:Consolas,"Courier New",monospace}
+code{background:#edf2f7;padding:2px 5px;border-radius:4px;color:#9b3d2e}
+pre{background:#10243a;color:#e7f4ff;padding:18px;border-radius:12px;overflow:auto;font-size:.9rem;line-height:1.55}
+.diagram{border:1px solid var(--line);background:linear-gradient(180deg,#fbfdff,#f1f7fb);border-radius:14px;padding:14px;margin:18px 0;overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:520px}
+.caption{font-size:.86rem;color:var(--muted);text-align:center;margin-top:7px}
+.pill{display:inline-block;background:#e6f4f8;color:#09677a;padding:3px 9px;border-radius:20px;font-size:.78rem;font-weight:700;margin:2px}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:12px 15px;background:#fcfdff}
+summary{font-weight:700;color:#164f78;cursor:pointer}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+input[type=search]{padding:11px 13px;border:1px solid var(--line);border-radius:9px;min-width:220px;flex:1}
+.quiz-q{padding:14px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.quiz-q label{display:block;margin:5px 0}
+.result{font-weight:700;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:22px}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none}.layout{padding:16px}header{padding:32px 22px}}
+@media print{nav,.controls,button{display:none!important}.layout{display:block;padding:0}section{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Cómputo Suave · Material de estudio</div>
+ <h1>Unidad 6. Aprendizaje de Máquina y Data Mining</h1>
+ <p>De los datos al conocimiento: conceptos, técnicas, algoritmos y aplicaciones para descubrir patrones, construir modelos predictivos y apoyar decisiones.</p>
+<div class="tags"><span>6.1 Técnicas y algoritmos</span><span>6.2 Aplicaciones</span></div>
+</header>
+<div class="layout">
+<nav aria-label="Menú de contenidos">
+ <h2>Contenido de la unidad</h2>
+ <a href="#inicio">Presentación y objetivos</a>
+ <a href="#fundamentos">Fundamentos</a>
+ <a href="#proceso">Proceso de análisis</a>
+ <a href="#tecnicas">6.1 Técnicas y algoritmos</a>
+ <a class="sub" href="#supervisado">Aprendizaje supervisado</a>
+ <a class="sub" href="#no-supervisado">No supervisado</a>
+ <a class="sub" href="#otros">Otras técnicas</a>
+ <a class="sub" href="#evaluacion">Evaluación de modelos</a>
+ <a href="#aplicaciones">6.2 Aplicaciones</a>
+ <a class="sub" href="#casos">Casos prácticos</a>
+ <a href="#herramientas">Herramientas</a>
+ <a href="#etica">Calidad, ética y límites</a>
+ <a href="#glosario">Glosario</a>
+ <a href="#quiz">Autoevaluación</a>
+ <div class="progress"><span id="bar"></span></div>
+ <div class="small" id="pct">Progreso de lectura: 0%</div>
+</nav>
+<main>
+<section id="inicio">
+ <div class="kicker">Introducción</div><h2>Presentación y objetivos de aprendizaje</h2>
+ <p class="lead">En esta unidad se estudia cómo una computadora puede aprender relaciones a partir de datos y cómo la minería de datos permite explorar grandes conjuntos de información para encontrar patrones útiles. Ambas áreas se complementan: Data Mining ayuda a descubrir y preparar conocimiento; el aprendizaje de máquina permite construir modelos que generalizan esos patrones para clasificar, estimar o agrupar nuevos casos.</p>
+ <div class="grid">
+  <div class="card"><strong>Comprender</strong>Explicar aprendizaje de máquina, minería de datos, tipos de aprendizaje y sus diferencias.</div>
+  <div class="card"><strong>Identificar</strong>Reconocer algoritmos de clasificación, regresión, agrupamiento, asociación y detección de anomalías.</div>
+  <div class="card"><strong>Aplicar</strong>Seleccionar una técnica adecuada según el problema, los datos y el resultado esperado.</div>
+  <div class="card"><strong>Evaluar</strong>Interpretar métricas y reconocer sobreajuste, sesgos, fuga de información y limitaciones.</div>
+ </div>
+ <div class="note"><b>Resultado de aprendizaje:</b> analizar un conjunto de datos, seleccionar una técnica de aprendizaje de máquina o minería de datos, construir un modelo básico, evaluar sus resultados e interpretar la información obtenida para apoyar una decisión.</div>
+</section>
+
+<section id="fundamentos">
+ <div class="kicker">Conceptos esenciales</div><h2>Fundamentos: aprendizaje de máquina y minería de datos</h2>
+ <h3>¿Qué es el aprendizaje de máquina?</h3>
+ <p>El <b>aprendizaje de máquina</b> (Machine Learning, ML) es una rama de la inteligencia artificial que desarrolla métodos para que un sistema identifique patrones en datos y mejore su desempeño en una tarea sin programar manualmente todas las reglas para cada situación. En lugar de escribir una condición para cada caso, se proporciona al algoritmo un conjunto de ejemplos y un procedimiento de aprendizaje.</p>
+ <p>Un modelo aprende una relación entre variables de entrada, llamadas <b>características</b> o <i>features</i>, y una salida o comportamiento que se desea estimar. Después se utiliza para hacer predicciones sobre datos que no había visto.</p>
+ <div class="note"><b>Ejemplo:</b> en lugar de programar reglas rígidas para decidir si un correo es spam, se entrena un clasificador con correos previamente etiquetados como “spam” o “no spam”. El modelo aprende combinaciones de palabras, remitentes y otros atributos que ayudan a distinguirlos.</div>
+ <h3>¿Qué es Data Mining?</h3>
+ <p>La <b>minería de datos</b> (Data Mining) es el proceso de explorar y analizar datos para descubrir patrones, relaciones, tendencias, grupos o comportamientos que no son evidentes a simple vista. Combina estadística, aprendizaje de máquina, bases de datos y visualización.</p>
+ <p>Su propósito no es solamente almacenar o consultar datos, sino convertirlos en información comprensible y potencialmente útil para tomar decisiones. Puede utilizar algoritmos de ML, pero también técnicas estadísticas y reglas de asociación.</p>
+ <h3>Diferencias y relación</h3>
+ <table><tr><th>Aspecto</th><th>Aprendizaje de máquina</th><th>Minería de datos</th></tr>
+ <tr><td>Enfoque</td><td>Aprender modelos que reconocen patrones y generalizan.</td><td>Explorar datos para descubrir conocimiento útil.</td></tr>
+ <tr><td>Pregunta típica</td><td>¿Qué clase o valor tendrá un caso nuevo?</td><td>¿Qué patrones, relaciones o grupos existen?</td></tr>
+ <tr><td>Resultados</td><td>Clasificadores, predictores, recomendaciones o políticas.</td><td>Segmentos, asociaciones, tendencias, anomalías e hipótesis.</td></tr>
+ <tr><td>Relación</td><td>Puede ser una técnica dentro de un proyecto de minería de datos.</td><td>Puede emplear algoritmos de ML como parte del descubrimiento.</td></tr></table>
+ <h3>Conceptos que deben distinguirse</h3>
+ <div class="grid">
+  <div class="card"><strong>Dato</strong>Registro sin interpretar, por ejemplo: temperatura = 34 °C.</div>
+  <div class="card"><strong>Información</strong>Dato organizado en contexto: la temperatura de hoy es mayor que el promedio semanal.</div>
+  <div class="card"><strong>Conocimiento</strong>Interpretación que permite actuar: en días muy calurosos suele aumentar la demanda de agua.</div>
+  <div class="card"><strong>Modelo</strong>Representación matemática o computacional aprendida a partir de datos.</div>
+ </div>
+ <h3>Elementos de un conjunto de datos</h3>
+ <ul><li><b>Instancia o registro:</b> una fila que representa un caso, como un estudiante o una venta.</li><li><b>Característica:</b> columna de entrada que describe el caso, como edad, humedad o número de compras.</li><li><b>Etiqueta u objetivo:</b> valor que se desea predecir en aprendizaje supervisado.</li><li><b>Datos estructurados:</b> tablas con filas y columnas; también existen datos semiestructurados y no estructurados, como JSON, texto, imágenes y audio.</li></ul>
+</section>
+
+<section id="proceso">
+ <div class="kicker">De la pregunta al resultado</div><h2>Proceso general de un proyecto de análisis de datos</h2>
+ <p>Un proyecto exitoso comienza con una pregunta concreta, no con la elección apresurada de un algoritmo. Se debe comprender el problema, conocer los datos, prepararlos, construir modelos, evaluarlos y comunicar los resultados.</p>
+ <div class="diagram">
+ <svg viewBox="0 0 1000 190" role="img" aria-label="Diagrama del proceso de análisis de datos en siete etapas">
+ <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#1769aa"/></marker></defs>
+ <g font-family="Arial" text-anchor="middle" font-size="15" fill="#10243a">
+ <g fill="#e5f2fa" stroke="#1769aa" stroke-width="2"><rect x="10" y="40" width="125" height="76" rx="12"/><rect x="153" y="40" width="125" height="76" rx="12"/><rect x="296" y="40" width="125" height="76" rx="12"/><rect x="439" y="40" width="125" height="76" rx="12"/><rect x="582" y="40" width="125" height="76" rx="12"/><rect x="725" y="40" width="125" height="76" rx="12"/><rect x="868" y="40" width="122" height="76" rx="12"/></g>
+ <g font-weight="bold"><text x="72" y="70">1. Comprender</text><text x="72" y="91">el problema</text><text x="215" y="70">2. Obtener</text><text x="215" y="91">los datos</text><text x="358" y="70">3. Preparar</text><text x="358" y="91">los datos</text><text x="501" y="70">4. Explorar</text><text x="501" y="91">y visualizar</text><text x="644" y="70">5. Modelar</text><text x="644" y="91">y entrenar</text><text x="787" y="70">6. Evaluar</text><text x="787" y="91">el modelo</text><text x="929" y="70">7. Comunicar</text><text x="929" y="91">y mejorar</text></g>
+ <g stroke="#1769aa" stroke-width="2.5" marker-end="url(#arr)"><path d="M136 78H150"/><path d="M279 78H293"/><path d="M422 78H436"/><path d="M565 78H579"/><path d="M708 78H722"/><path d="M851 78H865"/></g>
+ <text x="500" y="155" fill="#607286" font-size="13">El proceso es iterativo: los resultados pueden exigir volver a preparar datos o redefinir el problema.</text>
+ </g></svg><div class="caption">Figura 1. Flujo general de un proyecto de aprendizaje de máquina y minería de datos.</div>
+ </div>
+ <h3>Etapas explicadas</h3>
+ <ol>
+ <li><b>Comprensión del problema:</b> definir quién utilizará el resultado, qué decisión se apoyará y cómo se medirá el éxito. Ejemplo: anticipar qué estudiantes podrían necesitar acompañamiento académico.</li>
+ <li><b>Obtención de datos:</b> recopilar información de archivos CSV, hojas de cálculo, bases de datos, sensores, formularios o servicios web. Verificar permisos y procedencia.</li>
+ <li><b>Preparación:</b> corregir tipos, duplicados, valores faltantes, inconsistencias y unidades; codificar variables categóricas y escalar cuando el algoritmo lo requiera.</li>
+ <li><b>Exploración (EDA):</b> calcular estadísticas, observar distribuciones, detectar valores extremos y analizar relaciones mediante tablas y gráficas.</li>
+ <li><b>Modelado:</b> separar datos de entrenamiento y prueba, seleccionar algoritmos y ajustar sus parámetros usando únicamente la información permitida.</li>
+ <li><b>Evaluación:</b> comparar el desempeño con métricas apropiadas y revisar errores, estabilidad y posibles sesgos.</li>
+ <li><b>Comunicación y mejora:</b> explicar qué se descubrió, qué tan confiable es, cuáles son sus límites y qué acción se recomienda. Vigilar el desempeño si el modelo se utiliza en producción.</li>
+ </ol>
+ <h3>CRISP-DM</h3>
+ <p>CRISP-DM (Cross-Industry Standard Process for Data Mining) es una metodología ampliamente conocida que organiza el trabajo en seis fases: comprensión del negocio, comprensión de los datos, preparación de los datos, modelado, evaluación y despliegue. No es una secuencia rígida: permite regresar a fases anteriores cuando se detectan problemas o nuevas necesidades.</p>
+</section>
+
+<section id="tecnicas">
+ <div class="kicker">6.1</div><h2>6.1. Técnicas y algoritmos</h2>
+ <p>La técnica se selecciona de acuerdo con el tipo de pregunta, la naturaleza de los datos, el tamaño del conjunto, la interpretabilidad necesaria y el costo de equivocarse. No existe un algoritmo que sea el mejor para todos los problemas.</p>
+ <div class="grid">
+  <div class="card"><strong>Clasificación</strong>Predice una categoría: aprobado/reprobado, fraude/no fraude.</div>
+  <div class="card"><strong>Regresión</strong>Predice un valor numérico: precio, demanda, temperatura.</div>
+  <div class="card"><strong>Agrupamiento</strong>Forma grupos sin etiquetas conocidas: perfiles de clientes.</div>
+  <div class="card"><strong>Asociación</strong>Encuentra elementos que aparecen juntos: productos comprados en conjunto.</div>
+  <div class="card"><strong>Detección de anomalías</strong>Identifica observaciones inusuales: transacciones atípicas.</div>
+  <div class="card"><strong>Reducción de dimensiones</strong>Resume variables para visualizar o simplificar datos.</div>
+ </div>
+ <h3>Tipos de aprendizaje</h3>
+ <div class="diagram">
+ <svg viewBox="0 0 900 270" role="img" aria-label="Tipos de aprendizaje automático">
+ <g font-family="Arial" text-anchor="middle">
+ <rect x="300" y="10" width="300" height="55" rx="12" fill="#10243a"/><text x="450" y="43" fill="white" font-weight="bold" font-size="19">Aprendizaje de máquina</text>
+ <path d="M450 65V95M150 95H750M150 95V120M450 95V120M750 95V120" stroke="#1769aa" stroke-width="3" fill="none"/>
+ <rect x="35" y="120" width="230" height="105" rx="12" fill="#e6f4fb" stroke="#1769aa" stroke-width="2"/><rect x="335" y="120" width="230" height="105" rx="12" fill="#eaf7f2" stroke="#21865b" stroke-width="2"/><rect x="635" y="120" width="230" height="105" rx="12" fill="#fff5e5" stroke="#d59628" stroke-width="2"/>
+ <g fill="#10243a"><text x="150" y="151" font-size="17" font-weight="bold">Supervisado</text><text x="150" y="177" font-size="13">Datos con etiqueta</text><text x="150" y="197" font-size="13">Clasificación / regresión</text><text x="450" y="151" font-size="17" font-weight="bold">No supervisado</text><text x="450" y="177" font-size="13">Sin etiqueta objetivo</text><text x="450" y="197" font-size="13">Grupos / asociaciones</text><text x="750" y="151" font-size="17" font-weight="bold">Por refuerzo</text><text x="750" y="177" font-size="13">Acciones y recompensas</text><text x="750" y="197" font-size="13">Aprende por interacción</text></g>
+ <text x="450" y="258" fill="#607286" font-size="13">También existen enfoques semisupervisados y auto-supervisados.</text>
+ </g></svg><div class="caption">Figura 2. Familias principales de aprendizaje de máquina.</div>
+ </div>
+ <section id="supervisado" style="box-shadow:none;padding:0;border:0;margin:26px 0 0">
+ <h3>6.1.1 Aprendizaje supervisado</h3>
+ <p>El algoritmo recibe ejemplos que incluyen características y una respuesta correcta conocida, llamada etiqueta. Durante el entrenamiento ajusta sus parámetros para aproximar la relación entre entradas y salidas. Después se evalúa con datos separados que no participaron en el ajuste.</p>
+ <h4>A. Clasificación</h4>
+ <p>Se utiliza cuando la salida es una clase o categoría. Puede ser binaria (dos clases) o multiclase (tres o más). Ejemplos: determinar si un mensaje es spam, clasificar una imagen o identificar si una solicitud requiere revisión.</p>
+ <div class="grid">
+  <div class="card"><strong>Árbol de decisión</strong>Divide los datos mediante preguntas sobre características. Es visualizable e interpretable; puede sobreajustarse si crece demasiado.</div>
+  <div class="card"><strong>Random Forest</strong>Combina muchos árboles entrenados con muestras y subconjuntos de variables diferentes. Suele mejorar estabilidad y reducir la variabilidad de un solo árbol.</div>
+  <div class="card"><strong>k vecinos más cercanos (k-NN)</strong>Clasifica un caso según las clases de sus k ejemplos más cercanos. Es sencillo, pero depende de la escala de las variables y del valor de k.</div>
+  <div class="card"><strong>Máquinas de vectores de soporte (SVM)</strong>Busca una frontera que separe clases maximizando el margen. Los kernels permiten fronteras no lineales; la elección de parámetros es importante.</div>
+  <div class="card"><strong>Naive Bayes</strong>Aplica el teorema de Bayes con una suposición simplificadora de independencia condicional entre características. Es rápido y útil, por ejemplo, en clasificación de texto.</div>
+  <div class="card"><strong>Regresión logística</strong>Aunque se llama regresión, se usa para clasificación. Estima probabilidades de pertenecer a una clase y permite interpretar efectos de variables.</div>
+ </div>
+ <h4>B. Regresión</h4>
+ <p>Se utiliza cuando la salida es numérica. Ejemplos: estimar ventas del siguiente mes, consumo eléctrico o tiempo de entrega.</p>
+ <ul><li><b>Regresión lineal:</b> representa la relación mediante una combinación lineal de variables. Es una referencia sencilla y relativamente interpretable.</li><li><b>Árbol de regresión:</b> divide el espacio de características en regiones y predice un valor en cada región.</li><li><b>Random Forest Regressor:</b> promedia predicciones de múltiples árboles para estimar cantidades.</li><li><b>Regresión polinomial:</b> incorpora potencias de variables para representar ciertas relaciones curvas; sigue siendo un modelo lineal respecto a sus coeficientes.</li></ul>
+ <div class="note"><b>Ejemplo supervisado:</b> con registros históricos que contienen horas de estudio, asistencia y calificación final, se puede entrenar un modelo para predecir la calificación (regresión) o clasificar el riesgo de no acreditar (clasificación). La predicción es una señal de apoyo, no una sentencia sobre el estudiante.</div>
+ </section>
+ <section id="no-supervisado" style="box-shadow:none;padding:0;border:0;margin:26px 0 0">
+ <h3>6.1.2 Aprendizaje no supervisado</h3>
+ <p>Trabaja con datos que no tienen una etiqueta objetivo conocida. El algoritmo busca estructura interna, similitudes, grupos o relaciones. El resultado requiere interpretación del contexto: un grupo matemático no explica por sí solo por qué sus integrantes se parecen.</p>
+ <h4>A. Agrupamiento (clustering)</h4>
+ <div class="grid">
+  <div class="card"><strong>k-means</strong>Divide los registros en k grupos y asigna cada observación al centroide más cercano. Es eficiente, pero hay que elegir k y es sensible a escala y valores extremos.</div>
+  <div class="card"><strong>Agrupamiento jerárquico</strong>Construye una jerarquía de grupos que puede representarse en un dendrograma. No exige fijar todos los grupos desde el inicio, aunque puede ser costoso en conjuntos grandes.</div>
+  <div class="card"><strong>DBSCAN</strong>Forma grupos a partir de zonas densas y puede marcar puntos aislados como ruido. No necesita especificar k, pero depende de parámetros de distancia y densidad.</div>
+ </div>
+ <h4>B. Reglas de asociación</h4>
+ <p>Buscan relaciones de coocurrencia entre elementos. El algoritmo Apriori identifica conjuntos frecuentes y genera reglas como “si se compra A, con frecuencia también se compra B”. No demuestra causalidad.</p>
+ <ul><li><b>Soporte:</b> proporción de transacciones que contienen los elementos de una regla.</li><li><b>Confianza:</b> proporción de transacciones con el antecedente que también contienen el consecuente.</li><li><b>Lift:</b> compara la confianza con la frecuencia base del consecuente. Un lift mayor que 1 indica asociación positiva respecto a esa referencia, no causalidad.</li></ul>
+ <p>Ejemplo: si 30 de 100 compras contienen café y pan, el soporte de {café, pan} es 0.30. Si 40 compras contienen café y 30 de ellas también pan, la confianza de café → pan es 30/40 = 0.75.</p>
+ <h4>C. Reducción de dimensionalidad</h4>
+ <p><b>PCA (Análisis de Componentes Principales)</b> transforma variables posiblemente correlacionadas en componentes no correlacionados que capturan la mayor variabilidad posible. Se utiliza para comprimir información, visualizar datos y reducir ruido. Las componentes son combinaciones de variables y pueden ser menos fáciles de interpretar.</p>
+ </section>
+ <section id="otros" style="box-shadow:none;padding:0;border:0;margin:26px 0 0">
+ <h3>6.1.3 Otros enfoques y técnicas</h3>
+ <ul>
+ <li><b>Aprendizaje semisupervisado:</b> combina pocos datos etiquetados con muchos sin etiqueta. Es útil cuando etiquetar requiere tiempo o especialistas.</li>
+ <li><b>Aprendizaje auto-supervisado:</b> genera una tarea de aprendizaje a partir de los propios datos, por ejemplo predecir una parte oculta de un texto. Se usa para aprender representaciones antes de una tarea específica.</li>
+ <li><b>Aprendizaje por refuerzo:</b> un agente interactúa con un entorno, elige acciones y recibe recompensas o penalizaciones. Busca aprender una política que maximice la recompensa acumulada.</li>
+ <li><b>Detección de anomalías:</b> identifica comportamientos raros mediante distancias, densidad o modelos especializados. Una anomalía no necesariamente es un error o fraude; debe investigarse.</li>
+ <li><b>Redes neuronales:</b> modelos compuestos por capas de unidades conectadas que ajustan pesos durante el entrenamiento. Pueden aprender relaciones complejas y se usan en imágenes, texto, audio y series temporales, aunque suelen requerir más datos y recursos.</li>
+ </ul>
+ </section>
+ <section id="evaluacion" style="box-shadow:none;padding:0;border:0;margin:26px 0 0">
+ <h3>6.1.4 Evaluación de modelos</h3>
+ <p>Una evaluación correcta mide qué tan bien funciona el modelo con datos que no utilizó para aprender. Una división común es entrenamiento, validación y prueba. El conjunto de prueba debe reservarse para la evaluación final.</p>
+ <table><tr><th>Tipo de tarea</th><th>Métricas</th><th>Interpretación</th></tr>
+ <tr><td>Clasificación</td><td>Exactitud (accuracy), precisión, sensibilidad/recall, F1, matriz de confusión, ROC-AUC</td><td>La métrica depende del costo de falsos positivos y falsos negativos y del balance de clases.</td></tr>
+ <tr><td>Regresión</td><td>MAE, MSE, RMSE, R²</td><td>MAE representa error absoluto medio; RMSE penaliza más los errores grandes; R² compara con una referencia basada en la media.</td></tr>
+ <tr><td>Agrupamiento</td><td>Silhouette, Davies-Bouldin, inspección visual y validación de dominio</td><td>No existe una única métrica universal; también importa que los grupos sean útiles e interpretables.</td></tr></table>
+ <h4>Matriz de confusión</h4>
+ <table><tr><th></th><th>Predicción positiva</th><th>Predicción negativa</th></tr><tr><th>Real positivo</th><td>Verdadero positivo (VP)</td><td>Falso negativo (FN)</td></tr><tr><th>Real negativo</th><td>Falso positivo (FP)</td><td>Verdadero negativo (VN)</td></tr></table>
+ <p><b>Precisión</b> = VP/(VP+FP): de los casos marcados positivos, cuántos lo eran. <b>Sensibilidad</b> = VP/(VP+FN): de los positivos reales, cuántos detectó. <b>F1</b> es la media armónica entre precisión y sensibilidad.</p>
+ <h4>Problemas frecuentes</h4>
+ <ul><li><b>Sobreajuste (overfitting):</b> el modelo aprende demasiado los detalles del entrenamiento y generaliza mal.</li><li><b>Subajuste (underfitting):</b> el modelo es demasiado simple para capturar la relación.</li><li><b>Fuga de información (data leakage):</b> el entrenamiento recibe directa o indirectamente información que no estaría disponible al predecir.</li><li><b>Desbalance de clases:</b> una clase domina; la exactitud puede ser engañosa.</li><li><b>Deriva de datos:</b> cambian las características de los datos reales con el tiempo y el modelo puede perder calidad.</li></ul>
+ </section>
+</section>
+
+<section id="aplicaciones">
+ <div class="kicker">6.2</div><h2>6.2. Aplicaciones en análisis de datos</h2>
+ <p>El análisis de datos utiliza técnicas descriptivas, diagnósticas, predictivas y prescriptivas. El aprendizaje de máquina y la minería de datos contribuyen principalmente a descubrir patrones y estimar resultados, pero las decisiones finales deben considerar el contexto y el impacto de los errores.</p>
+ <table><tr><th>Tipo de análisis</th><th>Pregunta</th><th>Ejemplo</th></tr>
+ <tr><td>Descriptivo</td><td>¿Qué ocurrió?</td><td>Ventas totales por mes y producto.</td></tr>
+ <tr><td>Diagnóstico</td><td>¿Por qué pudo ocurrir?</td><td>Explorar factores relacionados con la caída de ventas.</td></tr>
+ <tr><td>Predictivo</td><td>¿Qué podría ocurrir?</td><td>Estimar demanda o riesgo de abandono.</td></tr>
+ <tr><td>Prescriptivo</td><td>¿Qué conviene hacer?</td><td>Comparar acciones posibles bajo restricciones y objetivos.</td></tr></table>
+ <h3>Áreas de aplicación</h3>
+ <div class="grid">
+ <div class="card"><strong>Educación</strong>Analizar asistencia y desempeño, detectar patrones de rezago y recomendar apoyos. Se deben evitar etiquetas permanentes y revisar sesgos.</div>
+ <div class="card"><strong>Salud</strong>Apoyar análisis de imágenes, priorización o estimación de riesgo. Requiere validación clínica, privacidad y supervisión profesional.</div>
+ <div class="card"><strong>Comercio y marketing</strong>Segmentar clientes, recomendar productos, estimar demanda y analizar canastas de compra.</div>
+ <div class="card"><strong>Finanzas</strong>Detectar transacciones atípicas, estimar riesgo crediticio y apoyar la identificación de fraude, con controles de equidad.</div>
+ <div class="card"><strong>Industria</strong>Predecir fallas, planear mantenimiento, inspeccionar calidad y optimizar procesos.</div>
+ <div class="card"><strong>Agricultura</strong>Analizar humedad, clima y suelo para estimar riego, detectar enfermedades o pronosticar rendimiento.</div>
+ <div class="card"><strong>Transporte</strong>Estimar tiempos de llegada, analizar tráfico, planear rutas y anticipar demanda.</div>
+ <div class="card"><strong>Ciberseguridad</strong>Detectar accesos o tráfico inusual y priorizar eventos para investigación.</div>
+ </div>
+ <section id="casos" style="box-shadow:none;padding:0;border:0;margin:24px 0 0">
+ <h3>Casos prácticos explicados</h3>
+ <h4>Caso 1. Predicción del rendimiento académico</h4>
+ <p><b>Problema:</b> identificar patrones asociados con la calificación final de estudiantes.</p>
+ <p><b>Datos posibles:</b> porcentaje de asistencia, actividades entregadas, promedio de prácticas y calificación de examen. La variable objetivo puede ser la calificación final o una categoría de riesgo definida con criterios académicos transparentes.</p>
+ <p><b>Técnica:</b> regresión lineal o Random Forest Regressor para estimar una calificación; árbol o regresión logística para clasificar una categoría.</p>
+ <p><b>Evaluación:</b> MAE/RMSE para regresión; F1, sensibilidad y matriz de confusión para clasificación. Separar los datos por estudiante o periodo cuando sea necesario para evitar que registros relacionados aparezcan en entrenamiento y prueba.</p>
+ <div class="note warn"><b>Uso responsable:</b> el modelo no debe decidir automáticamente el futuro académico. Sirve para orientar tutorías y debe revisarse con docentes, contexto individual y medidas de privacidad.</div>
+ <h4>Caso 2. Segmentación de clientes de una tienda</h4>
+ <p><b>Problema:</b> descubrir perfiles de compra sin contar con categorías predefinidas.</p>
+ <p><b>Datos:</b> frecuencia de compra, gasto promedio, variedad de productos y días desde la última compra.</p>
+ <p><b>Técnica:</b> estandarizar variables y aplicar k-means. Comparar varios valores de k con el método del codo y la silueta; después describir los perfiles usando promedios y características del negocio.</p>
+ <p><b>Resultado hipotético:</b> un grupo compra con frecuencia y gasta poco por visita; otro compra ocasionalmente y realiza compras de alto valor. Estas descripciones deben surgir de los datos reales, no asumirse de antemano.</p>
+ <h4>Caso 3. Detección de transacciones inusuales</h4>
+ <p><b>Problema:</b> señalar operaciones que se alejan del comportamiento habitual.</p>
+ <p><b>Datos:</b> importe, hora, ubicación aproximada, frecuencia y tipo de operación, respetando la normativa y minimizando datos personales.</p>
+ <p><b>Técnica:</b> reglas de negocio, Isolation Forest o métodos basados en densidad. El resultado es una alerta para revisión, no una prueba automática de fraude.</p>
+ <h4>Caso 4. Optimización del riego agrícola</h4>
+ <p><b>Problema:</b> estimar necesidades de riego a partir de humedad del suelo, temperatura y condiciones del cultivo.</p>
+ <p><b>Técnicas:</b> regresión para estimar consumo, clustering para identificar zonas con patrones similares y modelos de clasificación para alertar condiciones de estrés hídrico. La lógica difusa puede complementar el sistema cuando las reglas son lingüísticas (“humedad baja”, “temperatura alta”).</p>
+ </section>
+</section>
+
+<section id="herramientas">
+ <div class="kicker">Entorno de trabajo</div><h2>Herramientas para análisis de datos y aprendizaje de máquina</h2>
+ <table><tr><th>Herramienta</th><th>Uso principal</th><th>Ejemplo</th></tr>
+ <tr><td>Python</td><td>Lenguaje para análisis y modelado.</td><td>Scripts, notebooks y automatización.</td></tr>
+ <tr><td>Google Colab / Jupyter</td><td>Entorno interactivo para ejecutar código y documentar experimentos.</td><td>Prácticas en navegador.</td></tr>
+ <tr><td>NumPy</td><td>Operaciones numéricas y arreglos.</td><td>Cálculos matriciales.</td></tr>
+ <tr><td>pandas</td><td>Lectura, limpieza y transformación de tablas.</td><td>Importar CSV y tratar valores faltantes.</td></tr>
+ <tr><td>Matplotlib / Seaborn</td><td>Visualización de datos.</td><td>Histogramas, dispersión y matrices de correlación.</td></tr>
+ <tr><td>scikit-learn</td><td>Preprocesamiento, algoritmos y evaluación de ML.</td><td>k-means, árboles, regresión y métricas.</td></tr>
+ <tr><td>Weka</td><td>Minería de datos con interfaz gráfica y algoritmos conocidos.</td><td>Explorar y comparar clasificadores.</td></tr>
+ <tr><td>Orange Data Mining</td><td>Análisis visual mediante flujos de trabajo.</td><td>Preparar datos y visualizar clusters.</td></tr>
+ <tr><td>SQL / MySQL</td><td>Consultar y administrar datos estructurados.</td><td>Extraer ventas por periodo.</td></tr></table>
+ <h3>Ejemplo básico en Google Colab: clasificación</h3>
+ <p>El siguiente ejemplo genera un conjunto didáctico, separa entrenamiento y prueba, entrena un árbol de decisión y presenta métricas. Los datos son simulados y sirven para practicar el flujo; no representan una evaluación real de estudiantes.</p>
+ <pre><code># 1. Importar bibliotecas
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# 2. Crear un conjunto pequeño de ejemplo
+datos = pd.DataFrame({
+    "asistencia": [95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 98, 88],
+    "actividades": [10, 9, 9, 8, 8, 7, 6, 6, 5, 4, 10, 8],
+    "examen": [95, 88, 90, 78, 80, 70, 65, 60, 55, 45, 98, 82],
+    "acredita": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1]
+})
+
+# 3. Separar características (X) y etiqueta (y)
+X = datos[["asistencia", "actividades", "examen"]]
+y = datos["acredita"]
+
+# 4. Dividir los datos en entrenamiento y prueba
+X_ent, X_prueba, y_ent, y_prueba = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
+
+# 5. Entrenar el modelo
+modelo = DecisionTreeClassifier(max_depth=3, random_state=42)
+modelo.fit(X_ent, y_ent)
+
+# 6. Evaluar con datos no utilizados en el entrenamiento
+predicciones = modelo.predict(X_prueba)
+print("Exactitud:", accuracy_score(y_prueba, predicciones))
+print("Matriz de confusión:\n", confusion_matrix(y_prueba, predicciones))
+print(classification_report(y_prueba, predicciones, zero_division=0))
+
+# 7. Predecir un nuevo caso
+nuevo = pd.DataFrame({
+    "asistencia": [82],
+    "actividades": [8],
+    "examen": [76]
+})
+print("Predicción (1=acredita, 0=no acredita):", modelo.predict(nuevo)[0])</code></pre>
+ <div class="note warn"><b>Importante:</b> el conjunto contiene pocos registros, por lo que las métricas pueden cambiar mucho según la partición. En un proyecto real se necesitan más datos representativos, validación cruzada y revisión de posibles sesgos. No se debe interpretar este ejemplo como un modelo listo para tomar decisiones.</div>
+ <h3>Ejemplo básico de agrupamiento con k-means</h3>
+ <pre><code>import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# Datos de ejemplo: gasto mensual y número de compras
+datos = pd.DataFrame({
+    "gasto": [300, 350, 400, 1500, 1600, 1700, 700, 750, 800],
+    "compras": [2, 3, 2, 10, 11, 9, 5, 6, 5]
+})
+
+# Escalar para que una variable no domine por su unidad
+escalador = StandardScaler()
+X = escalador.fit_transform(datos)
+
+# Crear tres grupos
+modelo = KMeans(n_clusters=3, random_state=42, n_init=10)
+datos["grupo"] = modelo.fit_predict(X)
+
+print(datos.sort_values("grupo"))
+print("\\nPerfil promedio de cada grupo:")
+print(datos.groupby("grupo")[["gasto", "compras"]].mean())</code></pre>
+ <p>El número de grupo es solo una etiqueta técnica: el grupo 0 no es necesariamente “mejor” que el 1. Se debe examinar el perfil promedio y validar si los segmentos tienen sentido para el problema.</p>
+</section>
+
+<section id="etica">
+ <div class="kicker">Buenas prácticas</div><h2>Calidad de datos, ética y limitaciones</h2>
+ <h3>Preparación y calidad</h3>
+ <ul><li>Verificar origen, permisos, periodo y significado de cada variable.</li><li>Identificar valores faltantes, duplicados, errores de captura y unidades incompatibles.</li><li>Revisar valores extremos: pueden ser errores o casos reales importantes.</li><li>Evitar eliminar datos sin justificar el motivo; documentar las transformaciones.</li><li>Escalar variables cuando el algoritmo dependa de distancias o magnitudes.</li><li>Codificar variables categóricas sin introducir un orden artificial cuando no exista.</li></ul>
+ <h3>Ética y privacidad</h3>
+ <ul><li>Recolectar únicamente los datos necesarios y proteger la información personal.</li><li>Revisar si los datos representan adecuadamente a las poblaciones involucradas.</li><li>Evaluar errores por subgrupos cuando sea pertinente y legal.</li><li>Explicar el propósito, las limitaciones y el grado de incertidumbre del modelo.</li><li>Mantener supervisión humana en decisiones de alto impacto.</li><li>Establecer mecanismos para corregir datos, cuestionar resultados y auditar el sistema.</li></ul>
+ <div class="note good"><b>Idea clave:</b> un modelo puede obtener una métrica alta y aun así ser inadecuado si los datos están sesgados, la evaluación no representa el uso real o la decisión que apoya no es justa ni segura.</div>
+ <h3>Limitaciones</h3>
+ <p>Los modelos dependen de la calidad y representatividad de los datos. Pueden aprender correlaciones accidentales, fallar ante situaciones nuevas, requerir recursos computacionales y ser difíciles de explicar. Una asociación estadística no demuestra causalidad y una predicción no garantiza que el evento ocurra.</p>
+</section>
+
+<section id="glosario">
+ <div class="kicker">Consulta rápida</div><h2>Glosario de términos</h2>
+ <input type="search" id="glossSearch" placeholder="Buscar un término del glosario..." aria-label="Buscar en el glosario">
+ <div id="glossary">
+ <details><summary>Algoritmo</summary><p>Conjunto de pasos definidos para resolver un problema o realizar una tarea.</p></details>
+ <details><summary>Aprendizaje supervisado</summary><p>Enfoque que aprende a partir de ejemplos que incluyen la respuesta correcta o etiqueta.</p></details>
+ <details><summary>Aprendizaje no supervisado</summary><p>Enfoque que busca estructura en datos sin una etiqueta objetivo proporcionada.</p></details>
+ <details><summary>Característica (feature)</summary><p>Variable de entrada que describe una instancia.</p></details>
+ <details><summary>Clustering</summary><p>Agrupamiento de observaciones según similitud.</p></details>
+ <details><summary>Data Mining</summary><p>Proceso de descubrir patrones y conocimiento útil a partir de datos.</p></details>
+ <details><summary>Etiqueta (label)</summary><p>Respuesta conocida que el modelo supervisado aprende a predecir.</p></details>
+ <details><summary>Entrenamiento</summary><p>Proceso de ajuste de un modelo a partir de datos.</p></details>
+ <details><summary>Modelo</summary><p>Representación aprendida que relaciona entradas con salidas o estructura.</p></details>
+ <details><summary>Sobreajuste</summary><p>Situación en la que el modelo se adapta demasiado al entrenamiento y generaliza mal.</p></details>
+ <details><summary>Validación</summary><p>Evaluación usada para comparar modelos o ajustar hiperparámetros sin tocar la prueba final.</p></details>
+ <details><summary>Hiperparámetro</summary><p>Configuración establecida antes o durante la selección del modelo, como la profundidad máxima de un árbol o el número k de grupos.</p></details>
+ <details><summary>Sesgo</summary><p>Distorsión sistemática que puede originarse en datos, mediciones, diseño o decisiones del modelo.</p></details>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="kicker">Comprueba lo aprendido</div><h2>Autoevaluación interactiva</h2>
+ <p>Selecciona una respuesta por pregunta y presiona “Calificar”.</p>
+ <div class="quiz-q"><b>1. ¿Cuál es el objetivo principal del aprendizaje supervisado?</b>
+ <label><input type="radio" name="q1" value="a"> Agrupar datos sin etiquetas.</label><label><input type="radio" name="q1" value="b"> Aprender la relación entre características y etiquetas conocidas.</label><label><input type="radio" name="q1" value="c"> Eliminar todos los valores extremos.</label></div>
+ <div class="quiz-q"><b>2. ¿Qué técnica se utiliza comúnmente para segmentar clientes sin categorías previas?</b>
+ <label><input type="radio" name="q2" value="a"> k-means.</label><label><input type="radio" name="q2" value="b"> Regresión lineal.</label><label><input type="radio" name="q2" value="c"> Matriz de confusión.</label></div>
+ <div class="quiz-q"><b>3. ¿Cuál es una métrica de regresión?</b>
+ <label><input type="radio" name="q3" value="a"> Sensibilidad.</label><label><input type="radio" name="q3" value="b"> F1.</label><label><input type="radio" name="q3" value="c"> MAE.</label></div>
+ <div class="quiz-q"><b>4. ¿Qué significa sobreajuste?</b>
+ <label><input type="radio" name="q4" value="a"> El modelo memoriza detalles del entrenamiento y generaliza mal.</label><label><input type="radio" name="q4" value="b"> El modelo no tiene variables.</label><label><input type="radio" name="q4" value="c"> Los datos están ordenados alfabéticamente.</label></div>
+ <div class="quiz-q"><b>5. ¿Qué afirmación sobre reglas de asociación es correcta?</b>
+ <label><input type="radio" name="q5" value="a"> Demuestran que un producto causa la compra de otro.</label><label><input type="radio" name="q5" value="b"> Identifican elementos que aparecen juntos con cierta frecuencia.</label><label><input type="radio" name="q5" value="c"> Solo sirven para predecir valores continuos.</label></div>
+ <div class="controls"><button onclick="gradeQuiz()">Calificar respuestas</button><button onclick="resetQuiz()" style="background:#607286">Reiniciar</button></div>
+ <div id="quizResult" class="result" aria-live="polite"></div>
+</section>
+<footer>Material didáctico · Cómputo Suave · Unidad 6. Aprendizaje de Máquina y Data Mining</footer>
+</main>
+</div>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-15% 0px -75% 0px'});
+sections.forEach(s=>observer.observe(s));
+function updateProgress(){let max=document.documentElement.scrollHeight-innerHeight;let p=max>0?Math.round(scrollY/max*100):100;document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent='Progreso de lectura: '+p+'%';}
+addEventListener('scroll',updateProgress);updateProgress();
+document.getElementById('glossSearch').addEventListener('input',function(){let q=this.value.toLowerCase();document.querySelectorAll('#glossary details').forEach(d=>{d.style.display=d.innerText.toLowerCase().includes(q)?'':'none';});});
+function gradeQuiz(){const key={q1:'b',q2:'a',q3:'c',q4:'a',q5:'b'};let score=0,answered=0;for(let q in key){let selected=document.querySelector('input[name="'+q+'"]:checked');if(selected){answered++;if(selected.value===key[q])score++;}}let out=document.getElementById('quizResult');out.textContent='Resultado: '+score+' de 5 respuestas correctas. Contestadas: '+answered+'/5.';out.style.color=score>=4?'#21865b':'#a45c13';}
+function resetQuiz(){document.querySelectorAll('#quiz input[type=radio]').forEach(i=>i.checked=false);document.getElementById('quizResult').textContent='';}
+</script>
+</body>
+</html>
